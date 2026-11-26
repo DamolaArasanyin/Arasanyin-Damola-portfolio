@@ -165,7 +165,9 @@
     }
 
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: .8rem 1.4rem;
       border-radius: 999px;
       font-weight: 600;
@@ -462,6 +464,21 @@
       font-weight: 500
     }
 
+    /* research project card */
+    .research-card {
+      margin-top: 2.5rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.8rem;
+    }
+
+    .research-card h3 {
+      font-size: 1.35rem;
+      margin-top: .4rem;
+      color: var(--ink);
+    }
+
     /* automation */
     .auto {
       display: grid;
@@ -591,6 +608,9 @@
       border-radius: 16px;
       overflow: hidden;
       align-self: stretch;
+      position: relative;
+      background: var(--deep);
+      min-height: 380px;
     }
 
     .hero-photo-wrap img {
@@ -599,17 +619,20 @@
       display: block;
       object-fit: cover;
       object-position: center top;
-      /* keeps your face in frame */
     }
 
     @media (max-width: 720px) {
       .hero-top {
         grid-template-columns: 1fr;
       }
+
+      .hero-photo-wrap {
+        aspect-ratio: 4/5;
+        min-height: 0;
+      }
     }
 
-    /* â”€â”€â”€ LIVE POWER BI DASHBOARD & LIKE BUTTON â”€â”€â”€ */
-    /* Scroll offsets for sticky header */
+    /* ── LIVE POWER BI DASHBOARD & LIKE BUTTON ── */
     #live-dashboard,
     .live-dashboard-section {
       scroll-margin-top: 80px;
@@ -978,7 +1001,7 @@
       }
     }
 
-    /* ── INTRO / PORTRAIT / FUNNEL ── */
+    /* ── INTRO & FUNNEL ── */
     #intro {
       display: none;
       position: fixed;
@@ -1037,34 +1060,6 @@
     #introSkip:hover {
       background: #2fa283;
       color: #06130f
-    }
-
-    .hero-photo-wrap {
-      position: relative;
-      background: var(--deep);
-      min-height: 380px
-    }
-
-    .hero-photo-wrap canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
-      touch-action: pan-y
-    }
-
-    .hero-photo-wrap.has-canvas img {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none
-    }
-
-    @media(max-width:720px) {
-      .hero-photo-wrap {
-        aspect-ratio: 4/5;
-        min-height: 0
-      }
     }
 
     .funnel {
@@ -1413,7 +1408,7 @@
       background: transparent
     }
 
-    /* ── Portrait caption: real, readable name ── */
+    /* ── Portrait caption ── */
     .portrait {
       margin: 0;
       display: flex;
@@ -1476,19 +1471,27 @@
           <div>
             <h1>I transform messy data into actionable dashboards and business automation solutions.</h1>
             <p>Data Analyst, Power BI Developer, and Automation Specialist with three years of experience cleaning and
-              analyzing data, building reports and dashboards, delivering business solutions,
-              providing data-driven recommendations, and automating manual processes,
-              including workflows involving large healthcare datasets.</p>
+              analyzing data, building reports and dashboards, conducting statistical health research, providing
+              data-driven recommendations, and automating manual processes.</p>
             <div class="btns">
               <a class="btn primary" href="#dashboards">See my dashboards</a>
               <a class="btn" href="#work"
                 style="background: var(--paper); border: 1.5px solid var(--line); color: var(--deep);">Executive
                 Findings</a>
+              <a class="btn" href="assets/Damola_Arasanyin_CV.pdf" target="_blank" rel="noopener"
+                style="background:#2fa283; border-color:#2fa283; color:#fff;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                View CV (PDF)
+              </a>
             </div>
           </div>
           <figure class="portrait">
             <div class="hero-photo-wrap">
-              <img src="assets/Damola Arasanyin.png" alt="Damola Arasanyin">
+              <img src="assets/My Image.jpeg" alt="Damola Arasanyin">
             </div>
             <figcaption><strong>Damola Arasanyin</strong><span>Data Analyst, Power BI Developer, Automation
                 Specialist</span></figcaption>
@@ -1531,7 +1534,6 @@
                 loading="lazy">
               <span class="slide-label">Global Electronics &mdash; Compensation &amp; Electronics</span>
             </div>
-            <!-- Add more <div class="slide"> blocks here -->
 
           </div>
 
@@ -1540,18 +1542,18 @@
         <!-- end hero slideshow -->
 
         <div class="funnel" id="dashboards">
-          <h2>From messy data to live dashboards and actionable insights/h2>
-            <p class="lead">Raw records enter from every direction. Cleaned, validated and modelled, they come out as
-              dashboards you can use. Move your pointer through the stream, or pick an outlet to open its dashboard.</p>
-            <div class="funnel-box">
-              <canvas id="funnelCv" role="img"
-                aria-label="Animated funnel: scattered raw data values enter at the top, are cleaned at the neck, and flow into three dashboard outlets."></canvas>
-              <div class="outlets">
-                <button type="button"><span>HR Attrition</span><small>Why people leave</small></button>
-                <button type="button"><span>Ridex Executive</span><small>Trips and drivers</small></button>
-                <button type="button"><span>Global Electronics</span><small>Sales and revenue</small></button>
-              </div>
+          <h2>From messy data to live dashboards and actionable insights</h2>
+          <p class="lead">Raw records enter from every direction. Cleaned, validated and modelled, they come out as
+            dashboards you can use. Move your pointer through the stream, or pick an outlet to open its dashboard.</p>
+          <div class="funnel-box">
+            <canvas id="funnelCv" role="img"
+              aria-label="Animated funnel: scattered raw data values enter at the top, are cleaned at the neck, and flow into three dashboard outlets."></canvas>
+            <div class="outlets">
+              <button type="button"><span>HR Attrition</span><small>Why people leave</small></button>
+              <button type="button"><span>Ridex Executive</span><small>Trips and drivers</small></button>
+              <button type="button"><span>Global Electronics</span><small>Sales and revenue</small></button>
             </div>
+          </div>
         </div>
         <!-- LIVE POWER BI DASHBOARD & REACTIVE LIKE -->
         <div class="live-dashboard-section" id="live-dashboard">
@@ -1635,7 +1637,8 @@
         <div>
           <h2>About me</h2>
           <p class="lead">I am a statistics graduate who likes turning raw numbers into something a decision-maker can
-            read in a minute. I validate data carefully, build clear Power BI reports with DAX, and automate repetitive
+            read in a minute. I validate data carefully, conduct rigorous statistical and epidemiological research,
+            build clear Power BI reports with DAX, and automate repetitive
             work with Google Apps Script. I explain findings in plain language, so the people who act on them understand
             them.</p>
         </div>
@@ -1648,7 +1651,7 @@
           <span class="live-badge" style="background: #eef8f5; color: var(--deep);">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
               stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 2 2h12a2 2 0 0 2 2-2V8z"></path>
               <polyline points="14 2 14 8 20 8"></polyline>
               <line x1="16" y1="13" x2="8" y2="13"></line>
               <line x1="16" y1="17" x2="8" y2="17"></line>
@@ -1715,7 +1718,7 @@
               <svg viewBox="0 0 24 24">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M23 21v-2a4 4 0 0 1-3-3.87" />
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </div>
@@ -1797,6 +1800,42 @@
             Dashboard &uarr;</a>
         </div>
 
+        <!-- Academic & Statistical Research Highlight -->
+        <div class="research-card">
+          <div class="section-kicker-row">
+            <span class="live-badge" style="background: var(--mint); color: var(--deep);">Academic Research &amp;
+              Thesis</span>
+          </div>
+          <h3>Statistical Analysis &amp; Forecasting of Chronic Kidney Disease (CKD) Trends</h3>
+          <p class="lead" style="margin: 0.6rem 0 1rem 0; font-size: 0.98rem; max-width: none;">
+            Undergraduate final year research project focusing on identifying risk factors, temporal patterns, and
+            predictive time-series models for Chronic Kidney Disease prevalence among young adults across Ondo State.
+          </p>
+          <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem;">
+            <div>
+              <b style="display:block; font-size: 0.92rem; color: var(--deep);">Time Series Modeling</b>
+              <span style="font-size: 0.88rem; color: var(--ink-soft);">Leveraged R (<code
+                  style="font-size:0.85rem;">tseries</code>, <code style="font-size:0.85rem;">forecast</code>) to model
+                prevalence trajectories and seasonal variation.</span>
+            </div>
+            <div>
+              <b style="display:block; font-size: 0.92rem; color: var(--deep);">Epidemiological Analysis</b>
+              <span style="font-size: 0.88rem; color: var(--ink-soft);">Evaluated demographic factors, co-morbidities,
+                and youth diagnostic indicators in regional healthcare data.</span>
+            </div>
+            <div>
+              <b style="display:block; font-size: 0.92rem; color: var(--deep);">Methodological Rigor</b>
+              <span style="font-size: 0.88rem; color: var(--ink-soft);">Applied statistical validation, stationary
+                checks, and residual diagnostics for reliable trend forecasts.</span>
+            </div>
+          </div>
+          <div class="tags" style="margin-top: 1.2rem;">
+            <span>Statistical Modeling</span><span>Time Series Forecasting
+              (R)</span><span>Epidemiology</span><span>Healthcare Analytics</span><span>Hypothesis Testing</span>
+          </div>
+        </div>
+
         <div class="tags">
           <span>Power BI</span><span>DAX Measures</span><span>KPI Reporting</span><span>Dashboard Design</span><span>IBM
             HR Dataset</span><span>Retention Analytics</span>
@@ -1828,13 +1867,19 @@
         <h2>Experience</h2>
         <div class="job"><time>May 2025 – Nov 2025</time>
           <div>
-            <h3>Data Analyst Intern (SIWES)</h3>
-            <p class="org">Healthcare organisation</p>
+            <h3>Data Analyst Intern &amp; Statistical Analyst (SIWES)</h3>
+            <p class="org">Ondo State Contributory Health Commission (ODCHC / ORANGHIS)</p>
             <ul>
-              <li>Ran validation and quality checks on large healthcare datasets, finding and fixing inconsistencies
-                while keeping accuracy above 95%.</li>
-              <li>Analysed enrolment patterns and financial data to support decisions.</li>
-              <li>Wrote clear reports for non-technical stakeholders.</li>
+              <li>Served as Lead Statistical Analyst for state-wide public health research examining the prevalence of
+                <strong>hypertension and diabetes</strong> among Ondo State government civil servants under the ORANGHIS
+                health insurance scheme.
+              </li>
+              <li>Analyzed large-scale diagnostic and biometric health screening records to generate statistical
+                breakdowns and prevalence rates for executive policy briefs.</li>
+              <li>Executed comprehensive validation and quality assurance checks on health insurance enrollment
+                datasets, resolving data entry anomalies while maintaining dataset accuracy above 95%.</li>
+              <li>Synthesized complex financial and healthcare enrollment metrics into clear executive summary reports
+                for non-technical stakeholders and medical directors.</li>
             </ul>
           </div>
         </div>
@@ -1845,6 +1890,7 @@
             <ul>
               <li>Evaluate client workflows, find bottlenecks and design automations that cut manual work.</li>
               <li>Write documentation and implementation guides, and manage projects independently.</li>
+              <li>Implimented Gooogle Workspace to automate workflow improving productivity.</li>
             </ul>
           </div>
         </div>
@@ -1878,7 +1924,7 @@
           take manual work off people. Drag the balls, shake a jar, or tap a skill.</p>
         <div class="jars">
           <div class="jar" data-pal="#0f3d33,#1b6b58,#2fa283,#13574a,#3fb596,#2a8a70,#52c1a4">
-            <h3>Data Analysis <span>7 tools</span></h3>
+            <h3>Data Analysis <span>8 tools</span></h3>
             <canvas aria-hidden="true"></canvas>
             <p class="jar-cap" aria-live="polite">Drag a ball around, or tap a skill below.</p>
             <div class="jar-chips" role="group" aria-label="Data analysis skills">
@@ -1890,8 +1936,11 @@
                 data-desc="Querying and validating data in MySQL.">SQL</button>
               <button type="button" data-label="Python" data-s="1.08"
                 data-desc="Data cleaning, analysis and scripting.">Python</button>
-              <button type="button" data-label="R" data-s=".85"
-                data-desc="Statistical analysis and visualisation.">R</button>
+              <button type="button" data-label="R" data-s="1"
+                data-desc="Time series forecasting and statistical analysis in R.">R</button>
+              <button type="button" data-label="Research &amp; Modeling" data-s="1.1"
+                data-desc="Epidemiological research, prevalence studies, and time series modeling.">Research &amp;
+                Modeling</button>
               <button type="button" data-label="SPSS" data-s=".95"
                 data-desc="Statistical testing for research data.">SPSS</button>
               <button type="button" data-label="Sheets & Docs" data-s="1"
@@ -1930,6 +1979,11 @@
             <p>Power BI, DAX measures and calculated columns, dashboard design, KPI reporting, statistical analysis.</p>
           </div>
           <div>
+            <h3>Research and Statistical Modeling</h3>
+            <p>Epidemiological research, prevalence analysis, time-series forecasting (R), regression, hypothesis
+              testing, survey design.</p>
+          </div>
+          <div>
             <h3>Data management</h3>
             <p>MySQL, data cleaning and validation, quality assurance, data documentation.</p>
           </div>
@@ -1948,10 +2002,19 @@
     <section id="contact" class="contact">
       <div class="wrap">
         <h2>Let's work together</h2>
-        <p class="lead">I am open to data analyst, Power BI and automation roles, and to freelance projects. Send me a
-          message.</p>
+        <p class="lead">I am open to data analyst, Power BI, research analyst, and automation roles, as well as
+          freelance and Research projects Internship. Send me a message or view my resume below.</p>
         <div class="btns" style="margin-top:1.6rem">
           <a class="btn primary" href="mailto:arasanyindamola@gmail.com">Email me</a>
+          <a class="btn primary" href="assets/Damola_Arasanyin_CV.pdf" target="_blank" rel="noopener"
+            style="background:#2fa283; border-color:#2fa283; color:#fff;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            View CV (PDF)
+          </a>
           <a class="btn" href="https://www.linkedin.com/in/damola-arasanyin-aaa791355" target="_blank"
             rel="noopener">LinkedIn</a>
         </div>
@@ -2158,72 +2221,9 @@
       setTimeout(finish, 9000);
       Promise.race([document.fonts ? document.fonts.load('800 100px "Bricolage Grotesque"') : 0, new Promise(r => setTimeout(r, 1200))]).then(start, start);
     });
+  </script>
 
-    /* ── Portrait: forms from numbers and letters ── */
-    (() => {
-      const wrap = document.querySelector('.hero-photo-wrap'), img = wrap && wrap.querySelector('img');
-      if (!wrap || !img) return;
-      const cv = document.createElement('canvas'), cx = cv.getContext('2d');
-      cv.setAttribute('role', 'img');
-      cv.setAttribute('aria-label', 'Portrait of Damola Arasanyin built from numbers and letters. Move over it to disturb the characters, click to scatter and re-form them.');
-      const G = '0123456789ABDEHKMNRSTWXZ';
-      const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-      let W = 0, H = 0, dpr = 1, P = [], raf = 0, vis = false, started = false, ready = false, t0 = 0, ptr = { x: -999, y: -999 };
-      const fail = () => { ready = false; cv.remove(); wrap.classList.remove('has-canvas'); };
-      function build() {
-        const w = wrap.clientWidth, h = wrap.clientHeight; if (!ready || !w || !h) return;
-        dpr = Math.min(devicePixelRatio || 1, 2); W = w; H = h; cv.width = w * dpr; cv.height = h * dpr;
-        const cs = w < 420 ? 6 : 8, cols = Math.ceil(w / cs), rows = Math.ceil(h / cs);
-        const o = document.createElement('canvas'); o.width = cols; o.height = rows;
-        const oc = o.getContext('2d'), s = Math.max(cols / img.naturalWidth, rows / img.naturalHeight);
-        const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-        oc.drawImage(img, (cols - dw) / 2, 0, dw, dh);
-        let d; try { d = oc.getImageData(0, 0, cols, rows).data; } catch (e) { return fail(); }
-        P = [];
-        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-          const k = (j * cols + i) * 4, r = d[k], g = d[k + 1], b = d[k + 2], l = (.299 * r + .587 * g + .114 * b) / 255;
-          if (l < .07) continue;
-          P.push({
-            hx: i * cs + cs / 2, hy: j * cs + cs / 2, x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0,
-            c: 'rgb(' + Math.min(255, r * 1.1 + 12 | 0) + ',' + Math.min(255, g * 1.15 + 18 | 0) + ',' + Math.min(255, b * 1.1 + 12 | 0) + ')',
-            ch: G[Math.random() * G.length | 0], fz: Math.round(cs * (.8 + l * .7)), dl: Math.random() * 1.4
-          });
-        }
-        t0 = performance.now();
-        if (reduce) P.forEach(p => { p.x = p.hx; p.y = p.hy; });
-        kick();
-      }
-      function frame(now) {
-        raf = 0; if (!vis || !started) return;
-        const t = (now - t0) / 1000; let moving = 0, last = 0;
-        cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); cx.textAlign = 'center'; cx.textBaseline = 'middle';
-        for (const p of P) {
-          if (t > p.dl) { p.vx += (p.hx - p.x) * .014; p.vy += (p.hy - p.y) * .014; }
-          const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
-          if (d2 < 3600) { const dd = Math.sqrt(d2) || 1, f = (1 - dd / 60) * 3; p.vx += dx / dd * f; p.vy += dy / dd * f; }
-          p.vx *= .86; p.vy *= .86; p.x += p.vx; p.y += p.vy;
-          const off = Math.abs(p.hx - p.x) + Math.abs(p.hy - p.y);
-          if (off > 1.5) moving++;
-          if (off > 6 && Math.random() < .15) p.ch = G[Math.random() * G.length | 0];
-          if (p.fz !== last) { cx.font = '700 ' + p.fz + 'px ui-monospace,Menlo,Consolas,monospace'; last = p.fz; }
-          cx.globalAlpha = off > 6 ? .55 : 1; cx.fillStyle = p.c; cx.fillText(p.ch, p.x, p.y);
-        }
-        cx.globalAlpha = 1;
-        if (moving || ptr.x > -100) raf = requestAnimationFrame(frame);
-      }
-      function kick() { if (!raf && vis && started) raf = requestAnimationFrame(frame); }
-      function init() { ready = true; wrap.classList.add('has-canvas'); wrap.appendChild(cv); build(); }
-      if (img.complete && img.naturalWidth) init(); else { img.addEventListener('load', init); img.addEventListener('error', fail); }
-      window.introDone.then(() => { started = true; t0 = performance.now(); kick(); });
-      new IntersectionObserver(([e]) => { vis = e.isIntersecting; kick(); }).observe(wrap);
-      new ResizeObserver(() => { if (ready && (Math.abs(wrap.clientWidth - W) > 4 || Math.abs(wrap.clientHeight - H) > 4)) build(); }).observe(wrap);
-      cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; kick(); });
-      cv.addEventListener('pointerleave', () => { ptr.x = -999; });
-      cv.addEventListener('click', () => {
-        t0 = performance.now(); P.forEach(p => { p.vx = (Math.random() - .5) * 30; p.vy = (Math.random() - .5) * 30; p.dl = .2 + Math.random() * .6; }); kick();
-      });
-    })();
-
+  <script>
     /* ── Funnel: random data in, dashboards out ── */
     (() => {
       const cv = document.getElementById('funnelCv'); if (!cv) return;
