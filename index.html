@@ -7,35 +7,68 @@
   <title>Damola Arasanyin | Data Analyst, Power BI Developer, Automation Specialist</title>
   <meta name="description"
     content="Data Analyst and Power BI Developer with 3 years of experience building dashboards, validating healthcare data and automating manual workflows.">
+  <meta name="theme-color" content="#0a2540">
+  <meta property="og:title" content="Damola Arasanyin | Data Analyst & Power BI Developer">
+  <meta property="og:description"
+    content="I transform messy data into actionable dashboards and automated workflows. Power BI, DAX, SQL, Python and Google Apps Script.">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet">
+  <script>
+    /* Elegant fallback for missing images (keeps layout polished before assets/ is added) */
+    function assetFallback(img) {
+      if (img.dataset.phDone) return;
+      img.dataset.phDone = '1';
+      var label = img.dataset.phLabel || img.alt || 'Project image';
+      var src = img.getAttribute('src') || '';
+      var isPortrait = img.dataset.ph === 'portrait';
+      var glyph = isPortrait
+        ? "<circle cx='600' cy='320' r='86' fill='none' stroke='rgba(255,255,255,0.5)' stroke-width='10'/><path d='M470 520c25-72 78-108 130-108s105 36 130 108' fill='none' stroke='rgba(255,255,255,0.5)' stroke-width='10' stroke-linecap='round'/>"
+        : "<rect x='505' y='350' width='38' height='130' rx='8' fill='rgba(255,255,255,0.45)'/>"
+          + "<rect x='561' y='300' width='38' height='180' rx='8' fill='rgba(255,255,255,0.6)'/>"
+          + "<rect x='617' y='250' width='38' height='230' rx='8' fill='rgba(224,122,95,0.9)'/>"
+          + "<rect x='673' y='330' width='38' height='150' rx='8' fill='rgba(255,255,255,0.45)'/>";
+      var l1 = String(label).replace(/[<>&]/g, '');
+      var l2 = String(src).replace(/[<>&]/g, '');
+      var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'>"
+        + "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
+        + "<stop offset='0' stop-color='#12395f'/><stop offset='1' stop-color='#0a2540'/></linearGradient>"
+        + "<pattern id='p' width='56' height='56' patternUnits='userSpaceOnUse'>"
+        + "<path d='M56 0H0V56' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1'/></pattern></defs>"
+        + "<rect width='1200' height='800' fill='url(%23g)'/>"
+        + "<rect width='1200' height='800' fill='url(%23p)'/>"
+        + glyph
+        + "<text x='600' y='585' text-anchor='middle' fill='rgba(255,255,255,0.85)' font-family='Inter,system-ui,sans-serif' font-size='30' font-weight='600'>" + l1 + "</text>"
+        + "<text x='600' y='630' text-anchor='middle' fill='rgba(255,255,255,0.45)' font-family='Inter,system-ui,sans-serif' font-size='21'>" + l2 + "</text>"
+        + "</svg>";
+      img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.replace(/%23/g, '#'));
+    }
+  </script>
   <style>
     :root {
-      --ink: #10211c;
-      --ink-soft: #4a5c55;
-      --paper: #f4f7f5;
+      --navy: #0a2540;
+      --navy-2: #12395f;
+      --navy-900: #071a2e;
+      --text: #2c3e57;
+      --muted: #5f7186;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --paper: #f6f8fb;
       --white: #fff;
-      --deep: #0f3d33;
-      --green: #2fa283;
-      --mint: #d6efe6;
-      --line: #d3ddd8;
-      --signal: #e4572e;
-      --head: "Bricolage Grotesque", system-ui, sans-serif;
-      --body: "Instrument Sans", system-ui, sans-serif;
-    }
-
-    @media (prefers-color-scheme:dark) {
-      :root:not([data-theme="light"]) {
-        --ink: #e8f1ed;
-        --ink-soft: #9fb3aa;
-        --paper: #0b1714;
-        --white: #12241f;
-        --line: #223a33;
-        --mint: #173a30
-      }
+      --accent: #e07a5f;
+      --accent-ink: #bf5b3f;
+      --accent-soft: #fbeee9;
+      --navy-soft: #eef2f7;
+      --shadow-sm: 0 1px 2px rgba(10, 37, 64, .06), 0 1px 3px rgba(10, 37, 64, .05);
+      --shadow-md: 0 12px 32px -12px rgba(10, 37, 64, .16);
+      --shadow-lg: 0 28px 60px -24px rgba(10, 37, 64, .28);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --head: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      --body: "Inter", "Segoe UI", system-ui, sans-serif;
     }
 
     * {
@@ -48,10 +81,11 @@
     }
 
     body {
-      font: 400 1.0625rem/1.65 var(--body);
-      color: var(--ink);
+      font: 400 1.02rem/1.7 var(--body);
+      color: var(--text);
       background: var(--paper);
-      -webkit-font-smoothing: antialiased
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility
     }
 
     img {
@@ -64,12 +98,18 @@
     }
 
     :focus-visible {
-      outline: 3px solid var(--signal);
-      outline-offset: 3px
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px
+    }
+
+    ::selection {
+      background: var(--navy);
+      color: #fff
     }
 
     .wrap {
-      width: min(1120px, 100% - 2.5rem);
+      width: min(1140px, 100% - 2.75rem);
       margin-inline: auto
     }
 
@@ -77,1114 +117,693 @@
     h2,
     h3 {
       font-family: var(--head);
-      line-height: 1.08;
-      letter-spacing: -.02em
+      color: var(--navy);
+      line-height: 1.12;
+      letter-spacing: -.022em;
+      font-weight: 800
     }
 
     h2 {
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      font-weight: 800;
-      margin-bottom: 1rem
+      font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+      margin-bottom: .9rem
+    }
+
+    h3 {
+      font-weight: 700;
+      letter-spacing: -.012em
     }
 
     section {
-      padding: 5rem 0
+      padding: 5.25rem 0
     }
 
     .lead {
-      max-width: 62ch;
-      color: var(--ink-soft)
+      max-width: 64ch;
+      color: var(--muted);
+      font-size: 1.08rem
     }
 
-    /* nav */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line)
-    }
-
-    header .wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 60px
-    }
-
-    .logo {
-      font: 800 1.1rem var(--head);
-      text-decoration: none
-    }
-
-    nav {
-      display: flex;
-      gap: 1.4rem;
-      font-size: .95rem;
-      font-weight: 500
-    }
-
-    nav a {
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -3rem;
+      z-index: 200;
+      background: var(--navy);
+      color: #fff;
+      padding: .6rem 1rem;
+      border-radius: 8px;
       text-decoration: none;
-      color: var(--ink-soft)
+      transition: top .2s
     }
 
-    nav a:hover {
-      color: var(--ink)
+    .skip-link:focus {
+      top: 1rem
     }
 
-    @media(max-width:640px) {
-      nav a:nth-child(-n+3) {
-        display: none
-      }
+    /* ── eyebrow / kickers ── */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      margin-bottom: 1.05rem
     }
 
-    /* hero */
-    .hero {
-      padding: 4rem 0 3rem
+    .kicker::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px
     }
 
-    .hero h1 {
-      font-size: clamp(2.5rem, 7vw, 5.2rem);
-      font-weight: 800;
-      max-width: 15ch
+    .kicker .num {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums
     }
 
-    .hero p {
-      margin: 1.4rem 0 2rem;
-      max-width: 56ch;
-      font-size: 1.2rem;
-      color: var(--ink-soft)
-    }
-
+    /* ── buttons ── */
     .btns {
       display: flex;
       flex-wrap: wrap;
-      gap: .8rem
+      gap: .75rem
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: .8rem 1.4rem;
-      border-radius: 999px;
-      font-weight: 600;
+      gap: .55rem;
+      padding: .82rem 1.45rem;
+      border-radius: var(--radius-sm);
+      font: 600 .95rem var(--body);
       text-decoration: none;
-      border: 2px solid var(--deep);
-      transition: background .2s, color .2s
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease
+    }
+
+    .btn:hover {
+      transform: translateY(-2px)
     }
 
     .btn.primary {
-      background: var(--deep);
-      color: #fff
+      background: var(--navy);
+      color: #fff;
+      box-shadow: var(--shadow-sm)
     }
 
     .btn.primary:hover {
-      background: var(--green);
-      border-color: var(--green)
+      background: var(--navy-2);
+      box-shadow: var(--shadow-md)
     }
 
-    .btn.ghost:hover {
-      background: var(--mint)
-    }
-
-    @media(prefers-color-scheme:dark) {
-      :root:not([data-theme="light"]) .btn {
-        border-color: var(--green)
-      }
-
-      :root:not([data-theme="light"]) .btn.primary {
-        background: var(--green);
-        color: #06130f
-      }
-    }
-
-    /* ── HERO SLIDESHOW ── */
-    .stage {
-      position: relative;
-      margin-top: 3.5rem;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 30px 60px -30px rgba(15, 61, 51, .55);
-      background: #dfe3e1;
-    }
-
-    /* Horizontal sliding track */
-    .slides {
-      display: flex;
-      flex-wrap: nowrap;
-      transition: transform .6s cubic-bezier(.4, 0, .2, 1);
-      will-change: transform;
-    }
-
-    .slide {
-      flex: 0 0 100%;
-      width: 100%;
-      min-width: 0;
-      position: relative;
-      aspect-ratio: 1800/1232;
-      overflow: hidden;
-    }
-
-    .slide img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .slide-label {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: .6rem 1rem;
-      background: linear-gradient(to top, rgba(15, 61, 51, .75) 0%, transparent 100%);
-      color: #fff;
-      font: 600 .92rem var(--body);
-      opacity: 0;
-      transition: opacity .3s;
-    }
-
-    .stage:hover .slide-label {
-      opacity: 1;
-    }
-
-    .slide-progress {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 3px;
-      background: var(--green);
-      width: 0%;
-      z-index: 5;
-      border-radius: 0 3px 3px 0;
-      transition: width linear;
-    }
-
-    .slide-dots {
-      display: flex;
-      justify-content: center;
-      gap: .55rem;
-      padding: .85rem 0 .5rem;
-    }
-
-    .slide-dots button {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: none;
-      background: var(--line);
-      cursor: pointer;
-      padding: 0;
-      transition: background .2s, transform .2s;
-    }
-
-    .slide-dots button.active {
-      background: var(--deep);
-      transform: scale(1.35);
-    }
-
-    @media(prefers-color-scheme:dark) {
-      :root:not([data-theme="light"]) .slide-dots button {
-        background: var(--line);
-      }
-
-      :root:not([data-theme="light"]) .slide-dots button.active {
-        background: var(--green);
-      }
-    }
-
-    .slide-prev,
-    .slide-next {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 4;
-      background: color-mix(in srgb, var(--paper) 80%, transparent);
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      width: 38px;
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity .25s, background .2s;
-      font-size: 1.1rem;
-      color: var(--ink);
-    }
-
-    .slide-prev {
-      left: .75rem;
-    }
-
-    .slide-next {
-      right: .75rem;
-    }
-
-    .stage:hover .slide-prev,
-    .stage:hover .slide-next {
-      opacity: 1;
-    }
-
-    .slide-prev:hover,
-    .slide-next:hover {
-      background: var(--paper);
-    }
-
-    /* stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-      padding-top: 1.8rem;
-      border-top: 1px solid var(--line)
-    }
-
-    .stats b {
-      display: block;
-      font: 800 2rem var(--head)
-    }
-
-    .stats span {
-      font-size: .92rem;
-      color: var(--ink-soft)
-    }
-
-    .hero-in {
-      animation: rise .8s ease-out both
-    }
-
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(18px)
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      .hero-in {
-        animation: none
-      }
-
-      html {
-        scroll-behavior: auto
-      }
-    }
-
-    /* work */
-    .work {
+    .btn.secondary {
       background: var(--white);
-      border-block: 1px solid var(--line)
+      color: var(--navy);
+      border-color: var(--line-strong)
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-      margin: 1.8rem 0 1rem
+    .btn.secondary:hover {
+      border-color: var(--navy);
+      box-shadow: var(--shadow-sm)
     }
 
-    .tabs button {
-      font: 600 .95rem var(--body);
-      padding: .55rem 1.1rem;
-      border-radius: 999px;
-      border: 1.5px solid var(--line);
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer
-    }
-
-    .tabs button[aria-selected="true"] {
-      background: var(--deep);
-      border-color: var(--deep);
+    .btn.accent {
+      background: var(--accent);
       color: #fff
     }
 
-    .shot {
+    .btn.accent:hover {
+      background: var(--accent-ink)
+    }
+
+    .btn.ghost-light {
+      border-color: rgba(255, 255, 255, .35);
+      color: #fff
+    }
+
+    .btn.ghost-light:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .6)
+    }
+
+    .btn.small {
+      padding: .55rem 1.05rem;
+      font-size: .88rem
+    }
+
+    /* ── chips & tags ── */
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .38rem .95rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--white);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      background: #dfe3e1
+      text-decoration: none;
+      transition: all .18s ease
     }
 
-    .shot img {
-      width: 100%;
-      height: auto
+    .chip-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      transform: translateY(-1px)
     }
 
-    .caption {
-      margin-top: 1rem;
-      color: var(--ink-soft);
-      max-width: 70ch;
-      min-height: 3.4em
-    }
-
-    .findings {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2.5rem
-    }
-
-    .findings div {
-      padding-left: 1rem;
-      border-left: 4px solid var(--green)
-    }
-
-    .findings b {
-      display: block;
-      font: 700 1.25rem var(--head);
-      margin-bottom: .3rem
-    }
-
-    .findings p {
-      font-size: .98rem;
-      color: var(--ink-soft)
+    .tag {
+      display: inline-block;
+      padding: .32rem .9rem;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      border: 1px solid var(--line);
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy-2)
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: .5rem;
-      margin-top: 1.5rem
+      gap: .55rem
     }
 
-    .tags span {
-      padding: .25rem .8rem;
-      border-radius: 999px;
-      background: var(--mint);
-      font-size: .88rem;
-      font-weight: 500
+    /* ── header ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 248, 251, .88);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line)
     }
 
-    /* research project card */
-    .research-card {
-      margin-top: 2.5rem;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1.8rem;
-    }
-
-    .research-card h3 {
-      font-size: 1.35rem;
-      margin-top: .4rem;
-      color: var(--ink);
-    }
-
-    /* automation */
-    .auto {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem
-    }
-
-    .auto ul {
-      padding-left: 1.1rem;
-      color: var(--ink-soft)
-    }
-
-    .auto li {
-      margin-bottom: .6rem
-    }
-
-    @media(max-width:800px) {
-      .auto {
-        grid-template-columns: 1fr
-      }
-    }
-
-    /* experience */
-    .job {
-      display: grid;
-      grid-template-columns: 210px 1fr;
-      gap: 1.5rem;
-      padding: 1.6rem 0;
-      border-top: 1px solid var(--line)
-    }
-
-    .job time {
-      font-weight: 600;
-      color: var(--ink-soft);
-      font-size: .95rem
-    }
-
-    .job h3 {
-      font-size: 1.3rem;
-      font-weight: 700
-    }
-
-    .job .org {
-      color: var(--green);
-      font-weight: 600;
-      margin-bottom: .5rem
-    }
-
-    .job ul {
-      padding-left: 1.1rem;
-      color: var(--ink-soft)
-    }
-
-    .job li {
-      margin-bottom: .35rem
-    }
-
-    @media(max-width:700px) {
-      .job {
-        grid-template-columns: 1fr;
-        gap: .3rem
-      }
-    }
-
-    /* skills */
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 2rem
-    }
-
-    .skills h3 {
-      font-size: 1.15rem;
-      margin-bottom: .6rem
-    }
-
-    .skills p {
-      color: var(--ink-soft);
-      font-size: .98rem
-    }
-
-    /* contact */
-    .contact {
-      background: var(--deep);
-      color: #eaf6f1
-    }
-
-    .contact h2 {
-      color: #fff
-    }
-
-    .contact .lead {
-      color: #b9d6cc
-    }
-
-    .contact .btn {
-      border-color: #eaf6f1;
-      color: #eaf6f1
-    }
-
-    .contact .btn.primary {
-      background: #eaf6f1;
-      color: var(--deep)
-    }
-
-    .contact .btn:hover {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff
-    }
-
-    footer {
-      padding: 1.5rem 0;
-      font-size: .9rem;
-      color: var(--ink-soft)
-    }
-
-    /* Hero two-column layout */
-    .hero-top {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .hero-photo-wrap {
-      border-radius: 16px;
-      overflow: hidden;
-      align-self: stretch;
-      position: relative;
-      background: var(--deep);
-      min-height: 380px;
-    }
-
-    .hero-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    @media (max-width: 720px) {
-      .hero-top {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-photo-wrap {
-        aspect-ratio: 4/5;
-        min-height: 0;
-      }
-    }
-
-    /* ── LIVE POWER BI DASHBOARD & LIKE BUTTON ── */
-    #live-dashboard,
-    .live-dashboard-section {
-      scroll-margin-top: 80px;
-    }
-
-    #work {
-      scroll-margin-top: 75px;
-    }
-
-    .section-kicker-row {
+    .site-header .wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 0.75rem;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1.5rem
     }
 
-    .summary-chip-link {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--deep);
-      background: var(--paper);
-      border: 1px solid var(--line);
+      gap: .7rem;
       text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .summary-chip-link:hover {
-      background: var(--mint);
-      border-color: var(--green);
-      color: var(--deep);
-      transform: translateY(-1px);
-    }
-
-    /* Executive Findings and Summary Cards */
-    .findings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-      margin-bottom: 2.25rem;
-    }
-
-    .finding-card {
-      background: var(--deep);
-      border: 1px solid var(--deep);
-      border-radius: 16px;
-      padding: 1.6rem 1.5rem 1.5rem 1.75rem;
-      position: relative;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .finding-card::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: var(--green);
-      border-radius: 16px 0 0 16px;
-      opacity: 0.9;
-      transition: opacity 0.22s ease;
-    }
-
-    .finding-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(15, 61, 51, 0.25);
-      border-color: var(--green);
-    }
-
-    .finding-card:hover::before {
-      opacity: 1;
-    }
-
-    .finding-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      flex-shrink: 0;
-    }
-
-    .finding-icon svg {
-      width: 19px;
-      height: 19px;
-      stroke: #fff;
-      stroke-width: 2;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .finding-metric-badge {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 3px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 0.65rem;
-    }
-
-    .finding-card h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
       font-family: var(--head);
-      color: #ffffff;
-      margin: 0 0 0.55rem 0;
-      line-height: 1.35;
-    }
-
-    .finding-card p {
-      font-size: 0.9rem;
-      color: #b9d6cc;
-      line-height: 1.62;
-      margin: 0;
-      flex: 1;
-    }
-
-    .finding-card p strong {
-      color: #fff;
-    }
-
-    .finding-stat {
-      margin-top: 1rem;
-      display: inline-flex;
-      align-items: baseline;
-      gap: 5px;
-    }
-
-    .finding-stat .stat-num {
-      font-size: 1.6rem;
       font-weight: 800;
-      font-family: var(--head);
+      font-size: 1.02rem;
+      color: var(--navy);
+      letter-spacing: -.015em
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy);
       color: #fff;
-      line-height: 1;
-    }
-
-    .finding-stat .stat-label {
-      font-size: 0.8rem;
-      color: #b9d6cc;
-      font-weight: 500;
-    }
-
-    .report-evidence-wrap {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin-top: 1rem;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-    }
-
-    .report-evidence-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .live-dashboard-section {
-      margin-top: 2.5rem;
-      background: var(--white, #ffffff);
-      border: 1px solid var(--line, #d3ddd8);
-      border-radius: 16px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    }
-
-    .live-dashboard-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #eef8f5;
-      color: #0f3d33;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      background: #2fa283;
-      border-radius: 50%;
-      box-shadow: 0 0 0 2px rgba(47, 162, 131, 0.3);
-      animation: pulseDot 1.8s infinite;
-    }
-
-    @keyframes pulseDot {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(47, 162, 131, 0.7);
-      }
-
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 6px rgba(47, 162, 131, 0);
-      }
-
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(47, 162, 131, 0);
-      }
-    }
-
-    /* Live Dashboard Tabs / Selector */
-    .live-dash-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 1.25rem;
-    }
-
-    .live-dash-tab {
-      background: var(--paper, #f4f7f5);
-      border: 1.5px solid var(--line, #d3ddd8);
-      color: var(--ink, #10211c);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .live-dash-tab:hover {
-      border-color: var(--green, #2fa283);
-      color: var(--deep, #0f3d33);
-      transform: translateY(-1px);
-    }
-
-    .live-dash-tab.active {
-      background: var(--deep, #0f3d33);
-      border-color: var(--deep, #0f3d33);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 61, 51, 0.2);
-    }
-
-    .powerbi-responsive-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #0f241e;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--line, #d3ddd8);
-    }
-
-    .powerbi-responsive-wrap iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .live-dashboard-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 1.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line, #d3ddd8);
-    }
-
-    .like-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      border: 1.5px solid var(--line, #d3ddd8);
-      padding: 8px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--ink, #10211c);
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .like-btn:hover {
-      transform: translateY(-2px);
-      border-color: #e4572e;
-      box-shadow: 0 4px 12px rgba(228, 87, 46, 0.15);
-    }
-
-    .like-btn:active {
-      transform: scale(0.95);
-    }
-
-    .like-btn.liked {
-      background: #fff3f0;
-      border-color: #e4572e;
-      color: #e4572e;
-    }
-
-    .like-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: transparent;
-      stroke: currentColor;
-      stroke-width: 2;
-      transition: all 0.25s ease;
-    }
-
-    .like-btn.liked svg {
-      fill: #e4572e;
-      stroke: #e4572e;
-      animation: heartBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    @keyframes heartBounce {
-      0% {
-        transform: scale(1);
-      }
-
-      45% {
-        transform: scale(1.45);
-      }
-
-      100% {
-        transform: scale(1);
-      }
-    }
-
-    /* ── INTRO & FUNNEL ── */
-    #intro {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: #0a2a22;
-      transition: opacity .8s ease, visibility .8s;
-      touch-action: none
-    }
-
-    body.intro-on #intro {
-      display: block
-    }
-
-    body.intro-on {
-      overflow: hidden
-    }
-
-    #intro.done {
-      opacity: 0;
-      visibility: hidden
-    }
-
-    #intro canvas {
-      display: block;
-      width: 100%;
-      height: 100%
-    }
-
-    #introCap {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 14%;
-      text-align: center;
-      color: #9fcfbf;
-      font: 500 1rem var(--body);
-      opacity: 0;
-      transition: opacity .7s;
-      padding: 0 1.5rem
-    }
-
-    #introSkip {
-      position: absolute;
-      right: 1rem;
-      bottom: 1rem;
-      background: transparent;
-      border: 1.5px solid #2fa283;
-      color: #d6efe6;
-      border-radius: 999px;
-      padding: .5rem 1.1rem;
-      font: 600 .9rem var(--body);
-      cursor: pointer
-    }
-
-    #introSkip:hover {
-      background: #2fa283;
-      color: #06130f
-    }
-
-    .funnel {
-      margin-top: 3.5rem;
-      scroll-margin-top: 80px
-    }
-
-    .funnel h2 {
-      font-size: clamp(1.5rem, 3.4vw, 2.2rem)
-    }
-
-    .funnel-box {
-      margin-top: 1.5rem;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--white);
-      padding: 1rem 1rem 1.2rem;
-      overflow: hidden
-    }
-
-    #funnelCv {
-      display: block;
-      width: 100%;
-      height: clamp(320px, 56vw, 520px);
-      touch-action: pan-y
-    }
-
-    .outlets {
       display: grid;
-      grid-template-columns: repeat(3, 1fr)
+      place-items: center;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .02em
     }
 
-    .outlets button {
-      margin: 0 .3rem;
-      padding: .8rem .5rem;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      background: var(--paper);
-      color: var(--ink);
-      font: 600 .95rem/1.3 var(--body);
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: .3rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color .18s ease, border-color .18s ease
+    }
+
+    .main-nav a:hover {
+      color: var(--navy)
+    }
+
+    .main-nav a[aria-current="true"] {
+      color: var(--navy);
+      border-bottom-color: var(--accent)
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: .7rem
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
       cursor: pointer;
-      transition: background .2s, color .2s, transform .2s
+      padding: 0
     }
 
-    .outlets button small {
+    .nav-toggle span,
+    .nav-toggle span::before,
+    .nav-toggle span::after {
       display: block;
-      margin-top: .25rem;
-      font: 400 .8rem/1.35 var(--body);
-      color: var(--ink-soft)
+      width: 18px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      position: relative;
+      margin: 0 auto;
+      transition: transform .25s ease, opacity .25s ease
     }
 
-    .outlets button:hover,
-    .outlets button:focus-visible {
-      background: var(--deep);
-      border-color: var(--deep);
-      color: #fff;
-      transform: translateY(-3px)
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0
     }
 
-    .outlets button:hover small,
-    .outlets button:focus-visible small {
-      color: #b9d6cc
+    .nav-toggle span::before {
+      top: -6px
     }
 
-    @media(max-width:560px) {
-      .outlets button {
-        font-size: .78rem;
-        margin: 0 .15rem;
-        padding: .65rem .3rem
+    .nav-toggle span::after {
+      top: 6px
+    }
+
+    .nav-toggle[aria-expanded="true"] span {
+      background: transparent
+    }
+
+    .nav-toggle[aria-expanded="true"] span::before {
+      transform: translateY(6px) rotate(45deg)
+    }
+
+    .nav-toggle[aria-expanded="true"] span::after {
+      transform: translateY(-6px) rotate(-45deg)
+    }
+
+    @media(max-width:920px) {
+      .nav-toggle {
+        display: block
       }
 
-      .outlets button small {
+      .main-nav {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+        padding: .5rem 1.375rem 1.1rem;
+        display: none
+      }
+
+      .main-nav.open {
+        display: flex
+      }
+
+      .main-nav a {
+        padding: .8rem 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 1rem
+      }
+
+      .main-nav a[aria-current="true"] {
+        border-bottom-color: var(--line)
+      }
+
+      .header-actions .btn {
         display: none
       }
     }
 
-    /* ── Hero text: numbers resolve into words ── */
-    .sw {
-      display: inline-block;
-      white-space: nowrap
+    /* ── hero ── */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      position: relative;
+      overflow: hidden
     }
 
-    .sc {
-      display: inline-block;
-      text-align: center;
-      transition: color .3s
-    }
-
-    .sc.mx {
-      color: var(--green)
-    }
-
-    .sr {
+    .hero::before {
+      content: "";
       position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap
+      inset: 0;
+      background:
+        radial-gradient(720px 380px at 85% -10%, rgba(18, 57, 95, .08), transparent 65%),
+        radial-gradient(560px 320px at -10% 20%, rgba(224, 122, 95, .07), transparent 60%);
+      pointer-events: none
     }
 
-    /* ── Cleaner slideshow ── */
-    .stage {
+    .hero .wrap {
+      position: relative
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 3.75rem;
+      align-items: center
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .42rem 1rem;
+      border-radius: 999px;
       background: var(--white);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      box-shadow: 0 24px 50px -34px rgba(15, 61, 51, .5)
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy-2);
+      box-shadow: var(--shadow-sm)
     }
 
-    .stage:focus-visible {
-      outline-offset: 4px
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22a06b;
+      box-shadow: 0 0 0 3px rgba(34, 160, 107, .18)
+    }
+
+    .hero h1 {
+      font-size: clamp(2.45rem, 5.2vw, 4.15rem);
+      line-height: 1.05;
+      letter-spacing: -.032em;
+      margin: 1.35rem 0 1.35rem;
+      max-width: 17ch
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent-ink);
+      position: relative
+    }
+
+    .hero .lead {
+      font-size: 1.14rem;
+      max-width: 54ch
+    }
+
+    .hero .btns {
+      margin-top: 2rem
+    }
+
+    .hero-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .55rem .9rem;
+      margin-top: 2.1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .01em
+    }
+
+    .hero-tools span {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem
+    }
+
+    .hero-tools span::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent)
+    }
+
+    /* portrait */
+    .portrait {
+      margin: 0;
+      position: relative
+    }
+
+    .portrait-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--navy);
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4 / 4.6
+    }
+
+    .portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top
+    }
+
+    .portrait-caption {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      background: rgba(255, 255, 255, .94);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: .95rem 1.15rem;
+      box-shadow: var(--shadow-md)
+    }
+
+    .portrait-caption strong {
+      display: block;
+      font: 800 1.08rem/1.25 var(--head);
+      color: var(--navy);
+      letter-spacing: -.015em
+    }
+
+    .portrait-caption span {
+      display: block;
+      margin-top: .18rem;
+      font-size: .83rem;
+      font-weight: 500;
+      color: var(--muted)
+    }
+
+    .portrait-frame {
+      position: absolute;
+      inset: 18px -18px -18px 18px;
+      border: 1.5px solid var(--navy);
+      border-radius: 22px;
+      z-index: -1;
+      opacity: .35
+    }
+
+    .float-chip {
+      position: absolute;
+      top: 1.15rem;
+      left: -1.15rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: .62rem .95rem;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+      box-shadow: var(--shadow-md)
+    }
+
+    .float-chip .accent-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent)
+    }
+
+    /* stats strip */
+    .stats-strip {
+      padding: 0 0 1rem
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden
+    }
+
+    .stat {
+      padding: 1.65rem 1.75rem;
+      border-left: 1px solid var(--line)
+    }
+
+    .stat:first-child {
+      border-left: 0
+    }
+
+    .stat b {
+      display: block;
+      font: 800 1.85rem/1.15 var(--head);
+      color: var(--navy);
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums
+    }
+
+    .stat span {
+      display: block;
+      margin-top: .35rem;
+      font-size: .88rem;
+      color: var(--muted)
+    }
+
+    @media(max-width:920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem
+      }
+
+      .hero h1 {
+        max-width: 20ch
+      }
+
+      .portrait {
+        max-width: 440px
+      }
+
+      .float-chip {
+        left: 1rem
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .stat:nth-child(3) {
+        border-left: 0
+      }
+
+      .stat:nth-child(n+3) {
+        border-top: 1px solid var(--line)
+      }
+    }
+
+    /* ── section shells ── */
+    .band-white {
+      background: var(--white);
+      border-block: 1px solid var(--line)
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.6rem
+    }
+
+    .section-head .lead {
+      margin-top: .35rem
+    }
+
+    /* reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .65s ease, transform .65s ease
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    [data-anim] {
+      animation: rise .75s cubic-bezier(.2, .7, .2, 1) both
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(22px)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      html {
+        scroll-behavior: auto
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none
+      }
+
+      [data-anim] {
+        animation: none
+      }
+
+      .btn:hover {
+        transform: none
+      }
+    }
+
+    section>div[id],
+    .live-dashboard-card,
+    .funnel {
+      scroll-margin-top: 92px
+    }
+
+    /* ── showcase slideshow ── */
+    .stage {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md)
     }
 
     .slides {
       display: grid;
-      transform: none !important;
-      transition: none
+      background: var(--navy-soft)
     }
 
     .slide {
       grid-area: 1/1;
-      flex: none;
       opacity: 0;
-      transition: opacity .8s ease;
-      pointer-events: none
+      transition: opacity .7s ease;
+      pointer-events: none;
+      aspect-ratio: 1800 / 1120
     }
 
     .slide.active {
@@ -1195,22 +814,119 @@
     .slide img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      object-position: center
+      object-fit: cover;
+      object-position: center top
     }
 
-    .slide-label,
-    .slide-progress {
-      display: none
+    .slide-bar {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      padding: .95rem 1.35rem;
+      border-top: 1px solid var(--line);
+      background: var(--white)
+    }
+
+    .slide-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: .65rem;
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    .slide-meta b {
+      font: 700 .95rem var(--head);
+      color: var(--navy);
+      letter-spacing: -.01em
+    }
+
+    .slide-meta span {
+      color: var(--muted);
+      font-size: .87rem;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: .35rem
+    }
+
+    .slide-dots button {
+      position: relative;
+      width: 32px;
+      height: 20px;
+      border: 0;
+      padding: 0;
+      background: none;
+      cursor: pointer
+    }
+
+    .slide-dots button::before {
+      content: "";
+      position: absolute;
+      inset: 8px 0 auto;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--line-strong)
+    }
+
+    .slide-dots button i {
+      position: absolute;
+      left: 0;
+      top: 8px;
+      height: 4px;
+      width: 0;
+      border-radius: 2px;
+      background: var(--accent)
+    }
+
+    .slide-count {
+      font: 600 .82rem var(--body);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums
     }
 
     .slide-prev,
     .slide-next {
-      width: 36px;
-      height: 36px;
-      font-size: 1rem;
-      background: var(--white);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, .12)
+      position: absolute;
+      top: calc(50% - 30px);
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .92);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      font-size: 1.05rem;
+      color: var(--navy);
+      opacity: 0;
+      transition: opacity .25s ease, background .2s ease
+    }
+
+    .slide-prev {
+      left: 1rem
+    }
+
+    .slide-next {
+      right: 1rem
+    }
+
+    .stage:hover .slide-prev,
+    .stage:hover .slide-next,
+    .slide-prev:focus-visible,
+    .slide-next:focus-visible {
+      opacity: 1
+    }
+
+    .slide-prev:hover,
+    .slide-next:hover {
+      background: #fff
     }
 
     @media(hover:none) {
@@ -1221,331 +937,1516 @@
       }
     }
 
-    .slide-bar {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: .35rem 1.1rem;
-      border-top: 1px solid var(--line)
-    }
-
-    .slide-meta {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      gap: .6rem;
-      align-items: baseline;
-      white-space: nowrap;
-      overflow: hidden
-    }
-
-    .slide-meta b {
-      font: 700 .95rem var(--head)
-    }
-
-    .slide-meta span {
-      color: var(--ink-soft);
-      font-size: .88rem;
-      overflow: hidden;
-      text-overflow: ellipsis
-    }
-
-    .slide-dots {
-      padding: 0;
-      gap: .3rem
-    }
-
-    .slide-dots button {
-      position: relative;
-      width: 30px;
-      height: 20px;
-      border-radius: 0;
-      background: none !important;
-      border: 0;
-      padding: 0;
-      transform: none
-    }
-
-    .slide-dots button::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 8px;
-      height: 4px;
-      border-radius: 2px;
-      background: var(--line)
-    }
-
-    .slide-dots button i {
-      position: absolute;
-      left: 0;
-      top: 8px;
-      height: 4px;
-      width: 0;
-      border-radius: 2px;
-      background: var(--green)
-    }
-
-    .slide-count {
-      font: 600 .8rem var(--body);
-      color: var(--ink-soft);
-      font-variant-numeric: tabular-nums
-    }
-
-    @media(max-width:560px) {
+    @media(max-width:620px) {
       .slide-meta span {
         display: none
       }
 
-      .slide-dots button {
-        width: 22px
-      }
-
       .slide-bar {
-        padding: .3rem .8rem;
-        gap: .6rem
+        padding: .85rem 1rem;
+        gap: .75rem
+      }
+
+      .slide-dots button {
+        width: 24px
       }
     }
 
-    /* ── Skill jars ── */
-    .jars {
+    /* ── about pillars ── */
+    .about-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 2rem
+      grid-template-columns: .9fr 1.1fr;
+      gap: 3.5rem;
+      align-items: start
     }
 
-    @media(max-width:820px) {
-      .jars {
+    .pillars {
+      display: grid;
+      gap: 1rem
+    }
+
+    .pillar {
+      display: flex;
+      gap: 1.05rem;
+      align-items: flex-start;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease
+    }
+
+    .pillar:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px)
+    }
+
+    .pillar-icon {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center
+    }
+
+    .pillar-icon svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .pillar h3 {
+      font-size: 1.02rem;
+      margin-bottom: .25rem
+    }
+
+    .pillar p {
+      font-size: .92rem;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    @media(max-width:880px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem
+      }
+    }
+
+    /* ── funnel / pipeline viz ── */
+    .funnel-box {
+      margin-top: 2.4rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 1.15rem 1.15rem 1.35rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm)
+    }
+
+    #funnelCv {
+      display: block;
+      width: 100%;
+      height: clamp(300px, 52vw, 480px);
+      touch-action: pan-y
+    }
+
+    .outlets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .7rem
+    }
+
+    .outlets button {
+      padding: .95rem .85rem;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--navy);
+      font: 700 .95rem/1.35 var(--head);
+      letter-spacing: -.01em;
+      cursor: pointer;
+      transition: all .2s ease
+    }
+
+    .outlets button small {
+      display: block;
+      margin-top: .22rem;
+      font: 400 .81rem/1.4 var(--body);
+      color: var(--muted)
+    }
+
+    .outlets button:hover,
+    .outlets button:focus-visible {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md)
+    }
+
+    .outlets button:hover small,
+    .outlets button:focus-visible small {
+      color: rgba(255, 255, 255, .72)
+    }
+
+    @media(max-width:560px) {
+      .outlets button {
+        font-size: .82rem;
+        padding: .8rem .5rem
+      }
+
+      .outlets button small {
+        display: none
+      }
+    }
+
+    /* ── live dashboard ── */
+    .live-dashboard-card {
+      margin-top: 2.6rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-md)
+    }
+
+    .live-dashboard-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.15rem;
+      margin-bottom: 1.35rem
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .36rem .95rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .badge.live {
+      background: var(--accent-soft);
+      color: var(--accent-ink)
+    }
+
+    .badge.solid {
+      background: var(--navy-soft);
+      color: var(--navy-2)
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(224, 122, 95, .25);
+      animation: pulseDot 2.2s ease-out infinite
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 3px rgba(224, 122, 95, .25)
+      }
+
+      50% {
+        box-shadow: 0 0 0 7px rgba(224, 122, 95, 0)
+      }
+    }
+
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      flex-wrap: wrap
+    }
+
+    .live-title {
+      font-size: 1.32rem;
+      margin: .55rem 0 .35rem
+    }
+
+    .live-desc {
+      font-size: .92rem;
+      color: var(--muted)
+    }
+
+    .live-dash-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-bottom: 1.15rem
+    }
+
+    .live-dash-tab {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--text);
+      padding: .58rem 1.25rem;
+      border-radius: 999px;
+      font: 600 .88rem var(--body);
+      cursor: pointer;
+      transition: all .18s ease
+    }
+
+    .live-dash-tab:hover {
+      border-color: var(--navy-2);
+      color: var(--navy)
+    }
+
+    .live-dash-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: var(--shadow-sm)
+    }
+
+    .powerbi-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--navy);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--line)
+    }
+
+    .powerbi-wrap .embed-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: rgba(255, 255, 255, .75);
+      font-size: .92rem;
+      padding: 1rem
+    }
+
+    .powerbi-wrap .embed-fallback svg {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto .65rem;
+      display: block;
+      fill: none;
+      stroke: rgba(255, 255, 255, .6);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .powerbi-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none
+    }
+
+    .live-dashboard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line)
+    }
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      padding: .55rem 1.15rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font: 600 .9rem var(--body);
+      color: var(--text);
+      transition: all .2s ease
+    }
+
+    .like-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px)
+    }
+
+    .like-btn.liked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink)
+    }
+
+    .like-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: transparent;
+      stroke: currentColor;
+      stroke-width: 2;
+      transition: all .25s ease
+    }
+
+    .like-btn.liked svg {
+      fill: var(--accent);
+      stroke: var(--accent);
+      animation: heartBounce .45s cubic-bezier(.175, .885, .32, 1.275)
+    }
+
+    @keyframes heartBounce {
+      0% {
+        transform: scale(1)
+      }
+
+      45% {
+        transform: scale(1.35)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    .foot-note {
+      font-size: .82rem;
+      color: var(--muted)
+    }
+
+    .text-link {
+      font-size: .87rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--line-strong);
+      transition: color .18s ease, text-decoration-color .18s ease
+    }
+
+    .text-link:hover {
+      color: var(--accent-ink);
+      text-decoration-color: var(--accent)
+    }
+
+    /* ── case study findings ── */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2.25rem
+    }
+
+    .finding-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.65rem 1.55rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease
+    }
+
+    .finding-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent);
+      opacity: .85
+    }
+
+    .finding-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--line-strong)
+    }
+
+    .finding-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--navy-soft);
+      color: var(--navy-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.05rem
+    }
+
+    .finding-icon svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .metric-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: .25rem .8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      margin-bottom: .75rem
+    }
+
+    .finding-card h3 {
+      font-size: 1.12rem;
+      line-height: 1.35;
+      margin-bottom: .55rem
+    }
+
+    .finding-card p {
+      font-size: .92rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1
+    }
+
+    .finding-stat {
+      margin-top: 1.15rem;
+      display: inline-flex;
+      align-items: baseline;
+      gap: .55rem
+    }
+
+    .finding-stat .stat-num {
+      font: 800 1.75rem/1 var(--head);
+      color: var(--navy);
+      letter-spacing: -.02em;
+      font-variant-numeric: tabular-nums
+    }
+
+    .finding-stat .stat-label {
+      font-size: .81rem;
+      font-weight: 500;
+      color: var(--muted)
+    }
+
+    .recommendation {
+      margin-top: 1.25rem;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 2.15rem 2.15rem 2.05rem;
+      position: relative;
+      overflow: hidden
+    }
+
+    .recommendation::after {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -60px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(224, 122, 95, .22), transparent 70%)
+    }
+
+    .recommendation .metric-badge {
+      background: rgba(255, 255, 255, .12);
+      color: #ffd9cc
+    }
+
+    .recommendation h3 {
+      color: #fff;
+      font-size: 1.35rem;
+      margin-bottom: 1.35rem
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      position: relative
+    }
+
+    .rec-item .rec-num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font: 700 .82rem var(--head);
+      margin-bottom: .75rem
+    }
+
+    .rec-item h4 {
+      font: 700 1rem/1.35 var(--head);
+      color: #fff;
+      letter-spacing: -.01em;
+      margin-bottom: .45rem
+    }
+
+    .rec-item p {
+      font-size: .89rem;
+      line-height: 1.65;
+      color: #b9c6d6
+    }
+
+    @media(max-width:920px) {
+      .findings-grid {
+        grid-template-columns: 1fr
+      }
+
+      .rec-grid {
         grid-template-columns: 1fr
       }
     }
 
-    .jar {
-      border: 1px solid var(--line);
-      border-radius: 18px;
+    /* ── report evidence ── */
+    .evidence {
+      margin-top: 2.25rem;
       background: var(--white);
-      padding: 1.2rem 1.2rem 1.4rem;
-      text-align: center
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-sm)
     }
 
-    .jar h3 {
+    .evidence-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      font: 700 1.25rem var(--head);
-      text-align: left
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line)
     }
 
-    .jar h3 span {
-      font: 500 .85rem var(--body);
-      color: var(--ink-soft)
+    .evidence-header h3 {
+      font-size: 1.18rem
     }
 
-    .jar canvas {
-      display: block;
-      width: 100%;
-      height: clamp(360px, 80vw, 470px);
-      margin-top: .4rem;
-      touch-action: pan-y
+    .evidence-header p {
+      margin: .3rem 0 0;
+      font-size: .9rem;
+      color: var(--muted)
     }
 
-    .jar-cap {
-      min-height: 3.2em;
-      margin: .4rem 0 .8rem;
-      color: var(--ink-soft);
-      font-size: .95rem
-    }
-
-    .jar-cap b {
-      color: var(--ink)
-    }
-
-    .jar-chips {
+    .tabs {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: .5rem
+      gap: .55rem;
+      margin-bottom: 1.15rem
     }
 
-    .jar-chips button,
-    .jar-shake {
-      font: 600 .85rem var(--body);
-      color: var(--ink);
-      background: var(--paper);
-      border: 1.5px solid var(--line);
+    .tabs button {
+      font: 600 .89rem var(--body);
+      padding: .55rem 1.15rem;
       border-radius: 999px;
-      padding: .4rem .85rem;
+      border: 1.5px solid var(--line);
+      background: transparent;
+      color: var(--text);
       cursor: pointer;
-      transition: background .2s, color .2s, transform .2s
+      transition: all .18s ease
     }
 
-    .jar-chips button::before {
-      content: "";
-      display: inline-block;
-      width: .6rem;
-      height: .6rem;
-      border-radius: 50%;
-      background: var(--c);
-      margin-right: .45rem
+    .tabs button:hover {
+      border-color: var(--navy-2);
+      color: var(--navy)
     }
 
-    .jar-chips button:hover,
-    .jar-shake:hover {
-      transform: translateY(-2px);
-      border-color: var(--green)
-    }
-
-    .jar-chips button[aria-pressed="true"] {
-      background: var(--deep);
-      border-color: var(--deep);
+    .tabs button[aria-selected="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
       color: #fff
     }
 
-    .jar-shake {
-      margin-top: 1rem;
-      background: transparent
+    .shot {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--navy-soft)
     }
 
-    /* ── Portrait caption ── */
-    .portrait {
-      margin: 0;
+    .shot img {
+      width: 100%;
+      height: auto
+    }
+
+    .caption {
+      margin-top: 1.05rem;
+      color: var(--muted);
+      max-width: 72ch;
+      font-size: .93rem;
+      min-height: 3.2em
+    }
+
+    .cta-bar {
       display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      align-self: stretch;
-      min-width: 0
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      margin-top: 1.85rem;
+      padding: 1.35rem 1.55rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm)
     }
 
-    .portrait .hero-photo-wrap {
-      flex: 1
-    }
-
-    .portrait figcaption {
-      text-align: center
-    }
-
-    .portrait figcaption strong {
+    .cta-bar b {
       display: block;
-      font: 800 1.4rem/1.2 var(--head);
-      letter-spacing: -.01em;
-      color: var(--ink)
+      color: var(--navy);
+      font-size: .97rem
     }
 
-    .portrait figcaption span {
+    .cta-bar span {
+      font-size: .88rem;
+      color: var(--muted)
+    }
+
+    /* ── research card ── */
+    .research-card {
+      margin-top: 2.25rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2.15rem;
+      box-shadow: var(--shadow-sm)
+    }
+
+    .research-card h3 {
+      font-size: 1.32rem;
+      margin: .35rem 0 .75rem
+    }
+
+    .research-card .lead {
+      font-size: .99rem;
+      margin-bottom: 1.35rem
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem
+    }
+
+    .research-grid>div {
+      padding: 1.15rem 1.25rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm)
+    }
+
+    .research-grid b {
       display: block;
-      margin-top: .2rem;
-      font-size: .92rem;
-      color: var(--ink-soft)
+      font: 700 .95rem var(--head);
+      color: var(--navy);
+      margin-bottom: .35rem
     }
 
-    @media(max-width:720px) {
-      .portrait .hero-photo-wrap {
-        flex: none
+    .research-grid span {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    .research-grid code {
+      font-size: .82em;
+      background: var(--navy-soft);
+      padding: .1em .45em;
+      border-radius: 5px
+    }
+
+    @media(max-width:880px) {
+      .research-grid {
+        grid-template-columns: 1fr
       }
+    }
+
+    /* ── automation ── */
+    .auto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 3.75rem;
+      align-items: start
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 1.05rem
+    }
+
+    .feature {
+      display: flex;
+      gap: 1.05rem;
+      align-items: flex-start;
+      padding: 1.25rem 1.35rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease
+    }
+
+    .feature:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px)
+    }
+
+    .feature-num {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      font: 700 .82rem var(--head)
+    }
+
+    .feature p {
+      font-size: .95rem;
+      color: var(--muted);
+      line-height: 1.62
+    }
+
+    .feature p b {
+      color: var(--navy);
+      font-weight: 600
+    }
+
+    @media(max-width:880px) {
+      .auto-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem
+      }
+    }
+
+    /* ── experience timeline ── */
+    .timeline {
+      position: relative;
+      margin-top: 1.25rem
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      gap: 2.25rem;
+      padding: 1.85rem 0 1.85rem 1.85rem;
+      position: relative;
+      border-top: 1px solid var(--line)
+    }
+
+    .job::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 2.45rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--accent)
+    }
+
+    .job:first-child {
+      border-top: 0
+    }
+
+    .job time {
+      display: inline-block;
+      font-size: .86rem;
+      font-weight: 600;
+      color: var(--navy-2);
+      background: var(--navy-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .32rem .95rem;
+      white-space: nowrap;
+      justify-self: start
+    }
+
+    .job h3 {
+      font-size: 1.22rem;
+      margin-bottom: .3rem
+    }
+
+    .job .org {
+      color: var(--accent-ink);
+      font-weight: 600;
+      font-size: .93rem;
+      margin-bottom: .75rem
+    }
+
+    .job ul {
+      padding-left: 1.15rem;
+      color: var(--muted)
+    }
+
+    .job li {
+      margin-bottom: .42rem;
+      font-size: .95rem;
+      line-height: 1.62
+    }
+
+    .job li strong {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    @media(max-width:760px) {
+      .job {
+        grid-template-columns: 1fr;
+        gap: .75rem;
+        padding-left: 1.5rem
+      }
+    }
+
+    /* ── toolkit / skills ── */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 1.5rem;
+      align-items: stretch
+    }
+
+    .skill-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem
+    }
+
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.55rem;
+      display: flex;
+      flex-direction: column
+    }
+
+    .skill-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: .55rem
+    }
+
+    .skill-card-head h3 {
+      font-size: 1.15rem
+    }
+
+    .skill-card-head span {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--navy-soft);
+      padding: .22rem .7rem;
+      border-radius: 999px
+    }
+
+    .skill-card>p {
+      font-size: .87rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem
+    }
+
+    .skill-chips button {
+      font: 600 .84rem var(--body);
+      color: var(--text);
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: .46rem .95rem;
+      cursor: pointer;
+      transition: all .18s ease
+    }
+
+    .skill-chips button:hover {
+      border-color: var(--navy-2);
+      color: var(--navy);
+      transform: translateY(-1px)
+    }
+
+    .skill-chips button[aria-pressed="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff
+    }
+
+    .skill-detail {
+      margin-top: auto;
+      padding-top: 1.15rem
+    }
+
+    .skill-detail-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: .95rem 1.15rem;
+      min-height: 5.4em;
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    .skill-detail-box b {
+      color: var(--navy);
+      font-weight: 700
+    }
+
+    .skill-bar {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--line);
+      margin-top: .8rem;
+      overflow: hidden
+    }
+
+    .skill-bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 3px;
+      background: var(--accent);
+      transition: width .5s ease
+    }
+
+    .credentials {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      color: #dbe4ee;
+      display: flex;
+      flex-direction: column
+    }
+
+    .credentials h3 {
+      color: #fff;
+      font-size: 1.15rem;
+      margin-bottom: 1.05rem
+    }
+
+    .cred {
+      display: flex;
+      gap: .85rem;
+      align-items: flex-start;
+      padding: .85rem 0;
+      border-top: 1px solid rgba(255, 255, 255, .12)
+    }
+
+    .cred:first-of-type {
+      border-top: 0;
+      padding-top: 0
+    }
+
+    .cred svg {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
+      margin-top: .18rem;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .cred b {
+      display: block;
+      color: #fff;
+      font: 600 .93rem var(--head);
+      letter-spacing: -.005em
+    }
+
+    .cred span {
+      display: block;
+      font-size: .83rem;
+      color: #a7b6c8;
+      margin-top: .15rem
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 2.5rem;
+      margin-top: 2.5rem
+    }
+
+    .cap-grid h3 {
+      font-size: 1.04rem;
+      margin-bottom: .35rem
+    }
+
+    .cap-grid h3::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      background: var(--accent);
+      margin-right: .65rem;
+      vertical-align: 1.5px
+    }
+
+    .cap-grid p {
+      color: var(--muted);
+      font-size: .93rem;
+      padding-left: 1.15rem
+    }
+
+    @media(max-width:1020px) {
+      .toolkit-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:640px) {
+      .skill-cards {
+        grid-template-columns: 1fr
+      }
+
+      .cap-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* ── contact ── */
+    .contact {
+      background: var(--navy);
+      color: #dbe4ee;
+      position: relative;
+      overflow: hidden
+    }
+
+    .contact::before {
+      content: "";
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      right: -180px;
+      top: -220px;
+      background: radial-gradient(circle, rgba(224, 122, 95, .18), transparent 70%)
+    }
+
+    .contact .wrap {
+      position: relative
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 3.5rem;
+      align-items: center
+    }
+
+    .contact .kicker {
+      color: #ffb59e
+    }
+
+    .contact .kicker::before {
+      background: var(--accent)
+    }
+
+    .contact h2 {
+      color: #fff;
+      font-size: clamp(2.05rem, 3.8vw, 2.85rem)
+    }
+
+    .contact .lead {
+      color: #b9c6d6
+    }
+
+    .contact .btns {
+      margin-top: 1.85rem
+    }
+
+    .contact .btn.primary {
+      background: #fff;
+      color: var(--navy)
+    }
+
+    .contact .btn.primary:hover {
+      background: #eef2f7
+    }
+
+    .contact .btn.accent:hover {
+      background: #c85f42
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: var(--radius);
+      padding: 1.85rem
+    }
+
+    .contact-card h3 {
+      color: #fff;
+      font-size: 1.08rem;
+      margin-bottom: 1.15rem
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      padding: .72rem 0;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      text-decoration: none;
+      color: #dbe4ee;
+      font-size: .93rem;
+      transition: color .18s ease
+    }
+
+    .contact-row:first-of-type {
+      border-top: 0
+    }
+
+    .contact-row:hover {
+      color: #fff
+    }
+
+    .contact-row svg {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .contact-row b {
+      font-weight: 600;
+      color: #fff
+    }
+
+    @media(max-width:880px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem
+      }
+    }
+
+    /* ── footer ── */
+    footer {
+      background: var(--navy-900);
+      color: #8fa2b8;
+      font-size: .88rem
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding: 2.15rem 0
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: .85rem
+    }
+
+    .footer-brand .brand-mark {
+      background: rgba(255, 255, 255, .1)
+    }
+
+    .footer-brand b {
+      display: block;
+      color: #fff;
+      font: 700 1rem var(--head);
+      letter-spacing: -.01em
+    }
+
+    .footer-brand span {
+      display: block;
+      font-size: .82rem
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.35rem
+    }
+
+    .footer-links a {
+      color: #8fa2b8;
+      text-decoration: none;
+      transition: color .18s ease
+    }
+
+    .footer-links a:hover {
+      color: #fff
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      padding: 1.15rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap
+    }
+
+    .back-top {
+      color: #8fa2b8;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem
+    }
+
+    .back-top:hover {
+      color: #fff
     }
   </style>
 </head>
 
 <body>
-  <div id="intro" aria-hidden="true"><canvas></canvas>
-    <p id="introCap">Messy data in. Clear insight out.</p><button id="introSkip" type="button">Skip</button>
-  </div>
+  <a class="skip-link" href="#top">Skip to content</a>
 
-  <header>
+  <header class="site-header" id="siteHeader">
     <div class="wrap">
-      <a class="logo" href="#top">Damola Arasanyin</a>
-      <nav aria-label="Main">
-        <a href="#dashboards">Dashboards</a><a href="#work">Summary &amp; Findings</a><a
-          href="#automation">Automation</a><a href="#experience">Experience</a><a href="#toolkit">Skills</a><a
-          href="#contact">Contact</a>
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">DA</span>
+        Damola Arasanyin
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#dashboards">Dashboards</a>
+        <a href="#work">Case Study</a>
+        <a href="#automation">Automation</a>
+        <a href="#experience">Experience</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#contact">Contact</a>
       </nav>
+      <div class="header-actions">
+        <a class="btn primary small" href="assets/Arasanyin_Damola_Daniel CV.pdf" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 11 5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+          View CV
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top">
+
+    <!-- ── HERO ── -->
     <section class="hero">
-      <div class="wrap hero-in">
-        <div class="hero-top">
+      <div class="wrap">
+        <div class="hero-grid">
           <div>
-            <h1>I transform messy data into actionable dashboards and business automation solutions.</h1>
-            <p>Data Analyst, Power BI Developer, and Automation Specialist with three years of experience cleaning and
-              analyzing data, building reports and dashboards, conducting statistical health research, providing
-              data-driven recommendations, and automating manual processes.</p>
-            <div class="btns">
-              <a class="btn primary" href="#dashboards">See my dashboards</a>
-              <a class="btn" href="#work"
-                style="background: var(--paper); border: 1.5px solid var(--line); color: var(--deep);">Executive
-                Findings</a>
-              <a class="btn" href="assets/Arasanyin_Damola_Daniel CV.pdf" target="_blank" rel="noopener"
-                style="background:#2fa283; border-color:#2fa283; color:#fff;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
+            <span class="eyebrow" data-anim style="animation-delay:.05s"><span class="dot"></span> Open to data, BI
+              &amp; automation roles</span>
+            <h1 data-anim style="animation-delay:.15s">I transform messy data into <em>actionable dashboards</em> and
+              automated workflows.</h1>
+            <p class="lead" data-anim style="animation-delay:.28s">Data Analyst, Power BI Developer and Automation
+              Specialist with three years of experience cleaning and validating data, building executive reports,
+              conducting statistical health research, and automating manual processes.</p>
+            <div class="btns" data-anim style="animation-delay:.4s">
+              <a class="btn primary" href="#dashboards">
+                View live dashboards
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a class="btn secondary" href="#work">Executive findings</a>
+              <a class="btn accent" href="assets/Arasanyin_Damola_Daniel CV.pdf" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12"></path>
+                  <path d="m7 11 5 5 5-5"></path>
+                  <path d="M5 21h14"></path>
                 </svg>
                 View CV (PDF)
               </a>
             </div>
-          </div>
-          <figure class="portrait">
-            <div class="hero-photo-wrap">
-              <img src="assets/my profile image.jpeg" alt="Damola Arasanyin">
+            <div class="hero-tools" data-anim style="animation-delay:.52s">
+              <span>Power BI &amp; DAX</span>
+              <span>SQL &amp; Python</span>
+              <span>Statistical Research</span>
+              <span>Google Apps Script</span>
             </div>
-            <figcaption><strong>Damola Arasanyin</strong><span>Data Analyst, Power BI Developer, Automation
-                Specialist</span></figcaption>
+          </div>
+          <figure class="portrait" data-anim style="animation-delay:.32s">
+            <div class="portrait-frame" aria-hidden="true"></div>
+            <div class="float-chip"><span class="accent-dot"></span> 3+ years in data &amp; automation</div>
+            <div class="portrait-card">
+              <img src="assets/my profile image.jpeg" data-ph="portrait" data-ph-label="Damola Arasanyin"
+                alt="Damola Arasanyin" onerror="assetFallback(this)">
+              <figcaption class="portrait-caption">
+                <strong>Damola Arasanyin</strong>
+                <span>Data Analyst · Power BI Developer · Automation Specialist</span>
+              </figcaption>
+            </div>
           </figure>
         </div>
+      </div>
+    </section>
 
+    <!-- ── STATS ── -->
+    <section class="stats-strip">
+      <div class="wrap">
+        <div class="stats reveal">
+          <div class="stat"><b>3 years</b><span>analysing and reporting data</span></div>
+          <div class="stat"><b>95%+</b><span>accuracy on healthcare data checks</span></div>
+          <div class="stat"><b>4 pages</b><span>in my HR attrition Power BI report</span></div>
+          <div class="stat"><b>1,470</b><span>employee records in my HR dashboard</span></div>
+        </div>
+      </div>
+    </section>
 
-        <!--
-        ═══════════════════════════════════════════════════════════
-        HERO SLIDESHOW
-        To add a new project slide, copy one <div class="slide">
-        block below, update src, alt, and the slide-label text.
-        ═══════════════════════════════════════════════════════════
-      -->
-        <div class="stage" id="heroStage" aria-label="Project screenshots slideshow">
-          <div class="slide-progress" id="slideProgress"></div>
+    <!-- ── SELECTED WORK / SLIDESHOW ── -->
+    <section id="selected-work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker"><span class="num">01</span> Selected work</span>
+            <h2>Report pages built for decisions</h2>
+            <p class="lead">A look at dashboard pages designed in Power BI — executive views, deep-dive analysis and
+              clean layouts that stakeholders can read in a minute.</p>
+          </div>
+        </div>
 
+        <div class="stage reveal" id="heroStage" aria-label="Project screenshots slideshow">
           <button class="slide-prev" id="slidePrev" aria-label="Previous slide">&#8592;</button>
           <button class="slide-next" id="slideNext" aria-label="Next slide">&#8594;</button>
 
           <div class="slides" id="slidesTrack">
-
-            <!-- SLIDE 1 -->
             <div class="slide active">
-              <img src="assets/Dashboard overview.png" width="1800" height="1800"
-                alt="Dashboard overview from my HR attrition project in Power BI, showing 19.2% attrition across 1,470 employees">
+              <img src="assets/Dashboard overview.png" width="1800" height="1232"
+                alt="Dashboard overview from my HR attrition project in Power BI, showing 19.2% attrition across 1,470 employees"
+                data-ph-label="HR Attrition — Dashboard Overview" onerror="assetFallback(this)">
               <span class="slide-label">HR Attrition &mdash; Dashboard Overview</span>
             </div>
-
-            <!-- SLIDE 2 -->
             <div class="slide">
-              <img src="assets/Ridex Exec.png" width="1800" height="1800"
-                alt="Executive dashboard page of HR attrition report" loading="lazy">
+              <img src="assets/Ridex Exec.png" width="1800" height="1232" alt="Executive dashboard page of HR attrition report"
+                data-ph-label="Ridex — Executive View" onerror="assetFallback(this)">
               <span class="slide-label">Ridex &mdash; Executive View</span>
             </div>
-
-            <!-- SLIDE 3 -->
             <div class="slide">
               <img src="assets/Electronics Exec.png" width="1800" height="1232" alt="Global Electronics Executive page"
-                loading="lazy">
+                data-ph-label="Global Electronics — Compensation &amp; Electronics" onerror="assetFallback(this)">
               <span class="slide-label">Global Electronics &mdash; Compensation &amp; Electronics</span>
             </div>
-
           </div>
 
-          <div class="slide-dots" id="slideDots" role="tablist" aria-label="Slide navigation"></div>
+          <div class="slide-bar">
+            <div class="slide-meta"><b>HR Attrition</b><span>Dashboard Overview</span></div>
+            <div class="slide-dots" id="slideDots" role="tablist" aria-label="Slide navigation"></div>
+            <div class="slide-count" id="slideCount">1 / 3</div>
+          </div>
         </div>
-        <!-- end hero slideshow -->
+      </div>
+    </section>
 
+    <!-- ── ABOUT ── -->
+    <section id="about" class="band-white">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="reveal">
+            <span class="kicker">About me</span>
+            <h2>Numbers a decision-maker can read in a minute</h2>
+            <p class="lead">I am a statistics graduate who likes turning raw numbers into something a decision-maker can
+              read in a minute. I validate data carefully, conduct rigorous statistical and epidemiological research,
+              build clear Power BI reports with DAX, and automate repetitive work with Google Apps Script. I explain
+              findings in plain language, so the people who act on them understand them.</p>
+          </div>
+          <div class="pillars reveal">
+            <div class="pillar">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3v18"></path>
+                  <path d="M5 8h14"></path>
+                  <path d="M7 13h10"></path>
+                  <path d="M9 18h6"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Validate &amp; clean</h3>
+                <p>Careful quality assurance, anomaly resolution and documentation so analysis starts from data you can
+                  trust.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 19V5"></path>
+                  <path d="M4 19h16"></path>
+                  <path d="m7 14 4-5 3 3 5-7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Analyse &amp; research</h3>
+                <p>Statistical analysis, prevalence studies and time-series forecasting — from exploratory work to
+                  rigorous research design.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+                  <path d="M8 21h8"></path>
+                  <path d="M12 17v4"></path>
+                  <path d="M7 12v3"></path>
+                  <path d="M11 9v6"></path>
+                  <path d="M15 11v4"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Report &amp; automate</h3>
+                <p>Executive dashboards in Power BI and automated workflows in Google Apps Script that remove manual
+                  steps for good.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── LIVE DASHBOARDS + FUNNEL ── -->
+    <section>
+      <div class="wrap">
         <div class="funnel" id="dashboards">
-          <h2>From messy data to live dashboards and actionable insights</h2>
-          <p class="lead">Raw records enter from every direction. Cleaned, validated and modelled, they come out as
-            dashboards you can use. Move your pointer through the stream, or pick an outlet to open its dashboard.</p>
-          <div class="funnel-box">
+          <div class="section-head reveal">
+            <div>
+              <span class="kicker"><span class="num">02</span> Live dashboards</span>
+              <h2>From messy data to live dashboards and actionable insights</h2>
+              <p class="lead">Raw records enter from every direction. Cleaned, validated and modelled, they come out as
+                dashboards you can use. Move your pointer through the stream, or pick an outlet to open its dashboard.</p>
+            </div>
+          </div>
+
+          <div class="funnel-box reveal">
             <canvas id="funnelCv" role="img"
               aria-label="Animated funnel: scattered raw data values enter at the top, are cleaned at the neck, and flow into three dashboard outlets."></canvas>
             <div class="outlets">
@@ -1555,23 +2456,21 @@
             </div>
           </div>
         </div>
-        <!-- LIVE POWER BI DASHBOARD & REACTIVE LIKE -->
-        <div class="live-dashboard-section" id="live-dashboard">
+
+        <!-- LIVE POWER BI DASHBOARD -->
+        <div class="live-dashboard-card" id="live-dashboard">
           <div class="live-dashboard-header">
             <div>
-              <div class="section-kicker-row">
-                <span class="live-badge"><span class="live-dot"></span> Live &amp; Interactive</span>
-                <a href="#work" class="summary-chip-link">Summary &amp; Key Findings &darr;</a>
+              <div class="kicker-row">
+                <span class="badge live"><span class="live-dot"></span> Live &amp; Interactive</span>
+                <a href="#work" class="chip-link">Summary &amp; key findings &darr;</a>
               </div>
-              <h2 id="liveDashTitle" style="font-size: 1.4rem; margin: 0.4rem 0 0 0; color: var(--ink);">HR Attrition
-                &amp; Analytics</h2>
+              <h2 class="live-title" id="liveDashTitle">HR Attrition &amp; Analytics</h2>
             </div>
-            <p id="liveDashDesc" style="margin: 0; font-size: 0.9rem; color: var(--ink-soft);">
-              Click any chart, slicer or card to cross-filter the report in real time.
-            </p>
+            <p class="live-desc" id="liveDashDesc">Click any chart, slicer or card to cross-filter the report in real
+              time.</p>
           </div>
 
-          <!-- DASHBOARD SELECTOR BUTTONS -->
           <div class="live-dash-tabs" role="tablist" aria-label="Select live dashboard">
             <button class="live-dash-tab active"
               data-src="https://app.powerbi.com/view?r=eyJrIjoiZDk1NjkzY2ItYzg5MS00YTRlLTk5ODgtYjdiMWYzOGI4ZDgxIiwidCI6IjFjZjM2ZDA1LWM4NWEtNDAwZi1hZDM0LTY5NWE3NTI4ZGQzYSJ9"
@@ -1593,96 +2492,70 @@
             </button>
           </div>
 
-          <div class="powerbi-responsive-wrap">
-            <iframe id="liveDashboardIframe" title="Live Power BI Report"
+          <div class="powerbi-wrap">
+            <div class="embed-fallback" aria-hidden="true">
+              <div>
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+                  <path d="M8 21h8"></path>
+                  <path d="M12 17v4"></path>
+                </svg>
+                Live Power BI report loads here on your website.<br>Open the page in a browser to interact with it.
+              </div>
+            </div>
+            <iframe id="liveDashboardIframe" title="Live Power BI Report" loading="lazy"
               src="https://app.powerbi.com/view?r=eyJrIjoiZDk1NjkzY2ItYzg5MS00YTRlLTk5ODgtYjdiMWYzOGI4ZDgxIiwidCI6IjFjZjM2ZDA1LWM4NWEtNDAwZi1hZDM0LTY5NWE3NTI4ZGQzYSJ9"
-              allowFullScreen="true">
-            </iframe>
+              allowFullScreen="true"></iframe>
           </div>
 
           <div class="live-dashboard-footer">
-            <div style="display:flex; align-items:center; gap:12px;">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
               <button class="like-btn" id="likeBtn" aria-label="Like this dashboard">
-                <svg viewBox="0 0 24 24">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>
                 <span id="likeText">Like</span>
                 <span id="likeCount">24</span>
               </button>
-              <span style="font-size: 0.85rem; color: var(--ink-soft);">Did you enjoy testing this dashboard?</span>
+              <span class="foot-note">Did you enjoy testing this dashboard?</span>
             </div>
-            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-              <a href="#work"
-                style="font-size: 0.85rem; font-weight: 600; color: var(--deep); text-decoration: underline; text-underline-offset: 3px;">
-                Read Case Study &amp; Findings &darr;
-              </a>
-              <span style="font-size: 0.8rem; color: var(--ink-soft); opacity: 0.8;">Built with Microsoft Power
-                BI</span>
+            <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+              <a href="#work" class="text-link">Read case study &amp; findings &darr;</a>
+              <span class="foot-note">Built with Microsoft Power BI</span>
             </div>
           </div>
         </div>
-
-        <div class="stats">
-          <div><b>3 years</b><span>analysing and reporting data</span></div>
-          <div><b>95%+</b><span>accuracy on healthcare data checks</span></div>
-          <div><b>4 pages</b><span>in my HR attrition Power BI report</span></div>
-          <div><b>1,470</b><span>employee records in my HR dashboard</span></div>
-        </div>
       </div>
     </section>
 
-    <section id="about">
+    <!-- ── CASE STUDY & FINDINGS ── -->
+    <section id="work" class="band-white">
       <div class="wrap">
-        <div>
-          <h2>About me</h2>
-          <p class="lead">I am a statistics graduate who likes turning raw numbers into something a decision-maker can
-            read in a minute. I validate data carefully, conduct rigorous statistical and epidemiological research,
-            build clear Power BI reports with DAX, and automate repetitive
-            work with Google Apps Script. I explain findings in plain language, so the people who act on them understand
-            them.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="work" class="work">
-      <div class="wrap">
-        <div class="section-kicker-row">
-          <span class="live-badge" style="background: #eef8f5; color: var(--deep);">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 2 2h12a2 2 0 0 2 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-              <polyline points="10 9 9 9 8 9"></polyline>
-            </svg>
-            Case Study &amp; Findings
-          </span>
-          <a href="#live-dashboard" class="summary-chip-link">
-            &uarr; Interact with Live Power BI Report
-          </a>
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker-row" style="margin-bottom:.65rem">
+              <span class="kicker" style="margin-bottom:0"><span class="num">03</span> Case study &amp; findings</span>
+              <a href="#live-dashboard" class="chip-link">&uarr; Interact with live Power BI report</a>
+            </div>
+            <h2>HR Attrition Analysis &mdash; Executive Summary &amp; Findings</h2>
+            <p class="lead">An executive synthesis of insights from analyzing IBM's 1,470-employee workforce dataset.
+              While you can interact with the live report above, this section outlines the critical turnover drivers,
+              visual evidence across report pages, and high-impact retention recommendations for HR leadership.</p>
+          </div>
         </div>
 
-        <h2>HR Attrition Analysis &mdash; Executive Summary &amp; Findings</h2>
-        <p class="lead">An executive synthesis of insights from analyzing IBM's 1,470-employee workforce dataset. While
-          you can interact with the live report above, this section outlines the critical turnover drivers, visual
-          evidence across report pages, and high-impact retention recommendations for HR leadership.</p>
-
-        <!-- Executive Findings Cards -->
         <div class="findings-grid">
-
-          <!-- Card 1: Early Attrition -->
-          <div class="finding-card">
-            <div class="finding-icon">
+          <div class="finding-card reveal">
+            <div class="finding-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24">
-                <path d="M17 8l4 4-4 4" />
-                <path d="M3 12h18" />
-                <path d="M3 6h8" />
-                <path d="M3 18h5" />
+                <path d="M17 8l4 4-4 4"></path>
+                <path d="M3 12h18"></path>
+                <path d="M3 6h8"></path>
+                <path d="M3 18h5"></path>
               </svg>
             </div>
-            <div class="finding-metric-badge">First-Year Attrition</div>
+            <div class="metric-badge">First-Year Attrition</div>
             <h3>First-year employees leave at over twice the rate</h3>
             <p>57.1% of employees who quit do so within their first year &mdash; compared to just 11.6% for those who
               have been at the company for over 10 years. Onboarding quality and early role clarity are the clearest
@@ -1693,15 +2566,14 @@
             </div>
           </div>
 
-          <!-- Card 2: Commute Distance -->
-          <div class="finding-card">
-            <div class="finding-icon">
+          <div class="finding-card reveal">
+            <div class="finding-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24">
-                <path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0" />
-                <path d="M12 7v5l3 3" />
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 3"></path>
               </svg>
             </div>
-            <div class="finding-metric-badge">Commute Impact</div>
+            <div class="metric-badge">Commute Impact</div>
             <h3>Longer commutes consistently drive higher turnover</h3>
             <p>Attrition rises steadily with commute distance. Employees travelling over 20 km daily exit at
               significantly higher rates than those within 5 km. Hybrid or flexible location policies are the most
@@ -1712,17 +2584,16 @@
             </div>
           </div>
 
-          <!-- Card 3: Age Band -->
-          <div class="finding-card">
-            <div class="finding-icon">
+          <div class="finding-card reveal">
+            <div class="finding-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 1-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 1-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
               </svg>
             </div>
-            <div class="finding-metric-badge">Age Demographics</div>
+            <div class="metric-badge">Age Demographics</div>
             <h3>Young talent is the most at-risk group</h3>
             <p>The 18&ndash;25 age band records the highest attrition at 55.7%, falling with each successive band.
               Without visible career progression paths and salary parity, early-career hires disengage and exit quickly.
@@ -1732,43 +2603,38 @@
               <span class="stat-label">attrition, age 18&ndash;25</span>
             </div>
           </div>
-
-          <!-- Card 4: Recommendation -->
-          <div class="finding-card finding-recommendation">
-            <div class="finding-icon">
-              <svg viewBox="0 0 24 24">
-                <path d="M9 11l3 3L22 4" />
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-              </svg>
-            </div>
-            <div class="finding-metric-badge">Strategic Takeaway</div>
-            <h3>Three retention levers with the highest ROI</h3>
-            <p>
-              <strong>1. Structured 30/60/90-day check-ins</strong> to identify disengagement before the 12-month
-              cliff.<br><br>
-              <strong>2. Hybrid or remote options</strong> for employees commuting 15+ km, where flexibility directly
-              lowers exit risk.<br><br>
-              <strong>3. Junior career pathways</strong> &mdash; defined promotion timelines and mentorship for the
-              18&ndash;25 cohort.
-            </p>
-          </div>
-
         </div>
-        <!-- Static Visual Report Snapshots / Evidence -->
-        <div class="report-evidence-wrap">
-          <div class="report-evidence-header">
-            <div>
-              <h3 style="font-size: 1.15rem; margin: 0; color: var(--ink);">Report Page Snapshots &amp; Visual Evidence
-              </h3>
-              <p style="margin: 0.25rem 0 0 0; font-size: 0.88rem; color: var(--ink-soft);">
-                Static reference views from the 4-page Power BI dashboard built with DAX measures and calculated
-                columns.
-              </p>
+
+        <div class="recommendation reveal">
+          <div class="metric-badge">Strategic Takeaway</div>
+          <h3>Three retention levers with the highest ROI</h3>
+          <div class="rec-grid">
+            <div class="rec-item">
+              <div class="rec-num">1</div>
+              <h4>Structured 30/60/90-day check-ins</h4>
+              <p>Identify disengagement before the 12-month cliff, while onboarding fixes still change the outcome.</p>
             </div>
-            <a href="#live-dashboard" class="btn"
-              style="font-size: 0.85rem; padding: 6px 14px; background: var(--paper); border: 1px solid var(--line); color: var(--deep);">
-              Launch Live Embed &uarr;
-            </a>
+            <div class="rec-item">
+              <div class="rec-num">2</div>
+              <h4>Hybrid or remote options</h4>
+              <p>For employees commuting 15+ km, where flexibility directly lowers exit risk.</p>
+            </div>
+            <div class="rec-item">
+              <div class="rec-num">3</div>
+              <h4>Junior career pathways</h4>
+              <p>Defined promotion timelines and mentorship for the 18&ndash;25 cohort.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="evidence reveal">
+          <div class="evidence-header">
+            <div>
+              <h3>Report Page Snapshots &amp; Visual Evidence</h3>
+              <p>Static reference views from the 4-page Power BI dashboard built with DAX measures and calculated
+                columns.</p>
+            </div>
+            <a href="#live-dashboard" class="btn secondary small">Launch live embed &uarr;</a>
           </div>
 
           <div class="tabs" role="tablist" aria-label="Dashboard pages">
@@ -1783,197 +2649,297 @@
               &amp; Travel</button>
           </div>
           <div class="shot"><img id="shot" src="assets/Executive.png" width="1800" height="1232"
-              alt="Executive dashboard page of the HR attrition report" loading="lazy"></div>
+              alt="Executive dashboard page of the HR attrition report" data-ph-label="Executive View — HR Attrition"
+              loading="lazy" onerror="assetFallback(this)"></div>
           <p class="caption" id="cap">Executive dashboard: overall attrition rate, average income and headcount, with
             attrition by job role, years at the company and job level.</p>
         </div>
 
-        <div
-          style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; padding: 1.25rem; background: var(--white); border: 1px solid var(--line); border-radius: 12px;">
+        <div class="cta-bar reveal">
           <div>
-            <span style="font-weight: 700; color: var(--deep); font-size: 0.95rem; display: block;">Want to cross-filter
-              these numbers yourself?</span>
-            <span style="font-size: 0.88rem; color: var(--ink-soft);">Use the interactive Power BI embed with live
-              slicers, charts, and drill-through.</span>
+            <b>Want to cross-filter these numbers yourself?</b>
+            <span>Use the interactive Power BI embed with live slicers, charts, and drill-through.</span>
           </div>
-          <a class="btn primary" href="#live-dashboard" style="font-size: 0.88rem; padding: 8px 18px;">Test in Live
-            Dashboard &uarr;</a>
+          <a class="btn primary small" href="#live-dashboard">Test in live dashboard &uarr;</a>
         </div>
 
-        <!-- Academic & Statistical Research Highlight -->
-        <div class="research-card">
-          <div class="section-kicker-row">
-            <span class="live-badge" style="background: var(--mint); color: var(--deep);">Academic Research &amp;
-              Thesis</span>
+        <div class="research-card reveal">
+          <div class="kicker-row" style="margin-bottom:.45rem">
+            <span class="badge solid">Academic Research &amp; Thesis</span>
           </div>
           <h3>Statistical Analysis &amp; Forecasting of Chronic Kidney Disease (CKD) Trends</h3>
-          <p class="lead" style="margin: 0.6rem 0 1rem 0; font-size: 0.98rem; max-width: none;">
-            Undergraduate final year research project focusing on identifying risk factors, temporal patterns, and
-            predictive time-series models for Chronic Kidney Disease prevalence among young adults across Ondo State.
-          </p>
-          <div
-            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <p class="lead">Undergraduate final year research project focusing on identifying risk factors, temporal
+            patterns, and predictive time-series models for Chronic Kidney Disease prevalence among young adults across
+            Ondo State.</p>
+          <div class="research-grid">
             <div>
-              <b style="display:block; font-size: 0.92rem; color: var(--deep);">Time Series Modeling</b>
-              <span style="font-size: 0.88rem; color: var(--ink-soft);">Leveraged R (<code
-                  style="font-size:0.85rem;">tseries</code>, <code style="font-size:0.85rem;">forecast</code>) to model
-                prevalence trajectories and seasonal variation.</span>
+              <b>Time Series Modeling</b>
+              <span>Leveraged R (<code>tseries</code>, <code>forecast</code>) to model prevalence trajectories and
+                seasonal variation.</span>
             </div>
             <div>
-              <b style="display:block; font-size: 0.92rem; color: var(--deep);">Epidemiological Analysis</b>
-              <span style="font-size: 0.88rem; color: var(--ink-soft);">Evaluated demographic factors, co-morbidities,
-                and youth diagnostic indicators in regional healthcare data.</span>
+              <b>Epidemiological Analysis</b>
+              <span>Evaluated demographic factors, co-morbidities, and youth diagnostic indicators in regional
+                healthcare data.</span>
             </div>
             <div>
-              <b style="display:block; font-size: 0.92rem; color: var(--deep);">Methodological Rigor</b>
-              <span style="font-size: 0.88rem; color: var(--ink-soft);">Applied statistical validation, stationary
-                checks, and residual diagnostics for reliable trend forecasts.</span>
+              <b>Methodological Rigor</b>
+              <span>Applied statistical validation, stationary checks, and residual diagnostics for reliable trend
+                forecasts.</span>
             </div>
           </div>
-          <div class="tags" style="margin-top: 1.2rem;">
-            <span>Statistical Modeling</span><span>Time Series Forecasting
-              (R)</span><span>Epidemiology</span><span>Healthcare Analytics</span><span>Hypothesis Testing</span>
+          <div class="tags" style="margin-top:1.35rem">
+            <span class="tag">Statistical Modeling</span>
+            <span class="tag">Time Series Forecasting (R)</span>
+            <span class="tag">Epidemiology</span>
+            <span class="tag">Healthcare Analytics</span>
+            <span class="tag">Hypothesis Testing</span>
           </div>
         </div>
 
-        <div class="tags">
-          <span>Power BI</span><span>DAX Measures</span><span>KPI Reporting</span><span>Dashboard Design</span><span>IBM
-            HR Dataset</span><span>Retention Analytics</span>
+        <div class="tags reveal" style="margin-top:1.85rem">
+          <span class="tag">Power BI</span>
+          <span class="tag">DAX Measures</span>
+          <span class="tag">KPI Reporting</span>
+          <span class="tag">Dashboard Design</span>
+          <span class="tag">IBM HR Dataset</span>
+          <span class="tag">Retention Analytics</span>
         </div>
       </div>
     </section>
 
+    <!-- ── AUTOMATION ── -->
     <section id="automation">
-      <div class="wrap auto">
-        <div>
-          <h2>Invoicing, inventory and sales automation</h2>
-          <p class="lead">A Google Apps Script system that generates invoices, tracks stock and produces sales reports,
-            so none of it is typed by hand.</p>
-          <div class="tags"><span>Google Apps Script</span><span>Google Sheets</span><span>Workflow automation</span>
-          </div>
-        </div>
-        <ul>
-          <li>Creates invoices automatically from sales entries.</li>
-          <li>Updates inventory as items sell, and rolls sales into reports.</li>
-          <li>Handles quantity corrections after an invoice is already generated, a case most simple systems miss.</li>
-          <li>For clients, I map the current workflow, find the bottleneck, build the automation and hand over a written
-            implementation guide.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="experience" class="work">
       <div class="wrap">
-        <h2>Experience</h2>
-        <div class="job"><time>May 2025 – Nov 2025</time>
-          <div>
-            <h3>Data Analyst Intern &amp; Statistical Analyst (SIWES)</h3>
-            <p class="org">Ondo State Contributory Health Commission (ODCHC / ORANGHIS)</p>
-            <ul>
-              <li>Served as Lead Statistical Analyst for state-wide public health research examining the prevalence of
-                <strong>hypertension and diabetes</strong> among Ondo State government civil servants under the ORANGHIS
-                health insurance scheme.
-              </li>
-              <li>Analyzed large-scale diagnostic and biometric health screening records to generate statistical
-                breakdowns and prevalence rates for executive policy briefs.</li>
-              <li>Executed comprehensive validation and quality assurance checks on health insurance enrollment
-                datasets, resolving data entry anomalies while maintaining dataset accuracy above 95%.</li>
-              <li>Synthesized complex financial and healthcare enrollment metrics into clear executive summary reports
-                for non-technical stakeholders and medical directors.</li>
-            </ul>
+        <div class="auto-grid">
+          <div class="reveal">
+            <span class="kicker"><span class="num">04</span> Automation</span>
+            <h2>Invoicing, inventory and sales automation</h2>
+            <p class="lead">A Google Apps Script system that generates invoices, tracks stock and produces sales reports,
+              so none of it is typed by hand.</p>
+            <div class="tags" style="margin-top:1.5rem">
+              <span class="tag">Google Apps Script</span>
+              <span class="tag">Google Sheets</span>
+              <span class="tag">Workflow automation</span>
+            </div>
           </div>
-        </div>
-        <div class="job"><time>Oct 2025 – Present</time>
-          <div>
-            <h3>Automation Specialist</h3>
-            <p class="org">Freelance</p>
-            <ul>
-              <li>Evaluate client workflows, find bottlenecks and design automations that cut manual work.</li>
-              <li>Write documentation and implementation guides, and manage projects independently.</li>
-              <li>Implimented Gooogle Workspace to automate workflow improving productivity.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="job"><time>Jun 2023 – Present</time>
-          <div>
-            <h3>Freelance Data Analyst</h3>
-            <p class="org">Self-employed</p>
-            <ul>
-              <li>Cleaned and prepared analysis-ready datasets for clients.</li>
-              <li>Analysed customer purchase data to find buying patterns that support business decisions.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="job"><time>Feb 2026 – Aug 2026</time>
-          <div>
-            <h3>Social Media Advisor</h3>
-            <p class="org">Social media brand</p>
-            <ul>
-              <li>Reviewed content quality and messaging, and gave structured feedback to improve performance and brand
-                consistency.</li>
-            </ul>
+          <div class="feature-list">
+            <div class="feature reveal">
+              <div class="feature-num">01</div>
+              <p><b>Invoices on autopilot.</b> Creates invoices automatically from sales entries.</p>
+            </div>
+            <div class="feature reveal">
+              <div class="feature-num">02</div>
+              <p><b>Live inventory &amp; reporting.</b> Updates inventory as items sell, and rolls sales into reports.</p>
+            </div>
+            <div class="feature reveal">
+              <div class="feature-num">03</div>
+              <p><b>Edge cases handled.</b> Manages quantity corrections after an invoice is already generated &mdash; a
+                case most simple systems miss.</p>
+            </div>
+            <div class="feature reveal">
+              <div class="feature-num">04</div>
+              <p><b>Documented handover.</b> For clients, I map the current workflow, find the bottleneck, build the
+                automation and hand over a written implementation guide.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ── EXPERIENCE ── -->
+    <section id="experience" class="band-white">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker"><span class="num">05</span> Experience</span>
+            <h2>Where I have delivered</h2>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="job reveal">
+            <time>Oct 2025 &ndash; Present</time>
+            <div>
+              <h3>Automation Specialist</h3>
+              <p class="org">Freelance</p>
+              <ul>
+                <li>Evaluate client workflows, find bottlenecks and design automations that cut manual work.</li>
+                <li>Write documentation and implementation guides, and manage projects independently.</li>
+                <li>Implemented Google Workspace automation to streamline workflows and improve productivity.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="job reveal">
+            <time>Jun 2023 &ndash; Present</time>
+            <div>
+              <h3>Freelance Data Analyst</h3>
+              <p class="org">Self-employed</p>
+              <ul>
+                <li>Cleaned and prepared analysis-ready datasets for clients.</li>
+                <li>Analysed customer purchase data to find buying patterns that support business decisions.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="job reveal">
+            <time>May 2025 &ndash; Nov 2025</time>
+            <div>
+              <h3>Data Analyst Intern &amp; Statistical Analyst (SIWES)</h3>
+              <p class="org">Ondo State Contributory Health Commission (ODCHC / ORANGHIS)</p>
+              <ul>
+                <li>Served as Lead Statistical Analyst for state-wide public health research examining the prevalence of
+                  <strong>hypertension and diabetes</strong> among Ondo State government civil servants under the ORANGHIS
+                  health insurance scheme.
+                </li>
+                <li>Analyzed large-scale diagnostic and biometric health screening records to generate statistical
+                  breakdowns and prevalence rates for executive policy briefs.</li>
+                <li>Executed comprehensive validation and quality assurance checks on health insurance enrollment
+                  datasets, resolving data entry anomalies while maintaining dataset accuracy above 95%.</li>
+                <li>Synthesized complex financial and healthcare enrollment metrics into clear executive summary reports
+                  for non-technical stakeholders and medical directors.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="job reveal">
+            <time>Feb 2026 &ndash; Aug 2026</time>
+            <div>
+              <h3>Social Media Advisor</h3>
+              <p class="org">Social media brand</p>
+              <ul>
+                <li>Reviewed content quality and messaging, and gave structured feedback to improve performance and brand
+                  consistency.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TOOLKIT & EDUCATION ── -->
     <section id="toolkit">
       <div class="wrap">
-        <h2>Skills in the jar</h2>
-        <p class="lead">Two jars. One holds the tools I use to make sense of data, the other holds the tools I use to
-          take manual work off people. Drag the balls, shake a jar, or tap a skill.</p>
-        <div class="jars">
-          <div class="jar" data-pal="#0f3d33,#1b6b58,#2fa283,#13574a,#3fb596,#2a8a70,#52c1a4">
-            <h3>Data Analysis <span>8 tools</span></h3>
-            <canvas aria-hidden="true"></canvas>
-            <p class="jar-cap" aria-live="polite">Drag a ball around, or tap a skill below.</p>
-            <div class="jar-chips" role="group" aria-label="Data analysis skills">
-              <button type="button" data-label="Power BI" data-s="1.18"
-                data-desc="Dashboards, DAX measures and KPI reporting.">Power BI</button>
-              <button type="button" data-label="Excel" data-s="1.05"
-                data-desc="Cleaning, pivot tables and analysis models.">Excel</button>
-              <button type="button" data-label="SQL" data-s="1"
-                data-desc="Querying and validating data in MySQL.">SQL</button>
-              <button type="button" data-label="Python" data-s="1.08"
-                data-desc="Data cleaning, analysis and scripting.">Python</button>
-              <button type="button" data-label="R" data-s="1"
-                data-desc="Time series forecasting and statistical analysis in R.">R</button>
-              <button type="button" data-label="Research &amp; Modeling" data-s="1.1"
-                data-desc="Epidemiological research, prevalence studies, and time series modeling.">Research &amp;
-                Modeling</button>
-              <button type="button" data-label="SPSS" data-s=".95"
-                data-desc="Statistical testing for research data.">SPSS</button>
-              <button type="button" data-label="Sheets & Docs" data-s="1"
-                data-desc="Shared reports, templates and live data sheets.">Google Sheets &amp; Docs</button>
-            </div>
-            <button type="button" class="jar-shake">Shake the jar</button>
-          </div>
-          <div class="jar" data-pal="#e4572e,#c4421d,#d9661f,#b8431a,#e0891f">
-            <h3>Automation <span>5 tools</span></h3>
-            <canvas aria-hidden="true"></canvas>
-            <p class="jar-cap" aria-live="polite">Drag a ball around, or tap a skill below.</p>
-            <div class="jar-chips" role="group" aria-label="Automation skills">
-              <button type="button" data-label="Make" data-s="1.1"
-                data-desc="No-code scenarios that connect apps and move data.">Make</button>
-              <button type="button" data-label="Zapier" data-s="1.1"
-                data-desc="Triggers and actions that remove manual steps.">Zapier</button>
-              <button type="button" data-label="APIs" data-s="1"
-                data-desc="Connecting systems and pulling data through REST APIs.">APIs</button>
-              <button type="button" data-label="Data Scraping" data-s="1.15"
-                data-desc="Collecting web data into clean, structured tables.">Data Scraping</button>
-              <button type="button" data-label="Apps Script" data-s="1.15"
-                data-desc="Google Apps Script tools for invoices, inventory and reports.">Google Apps Script</button>
-            </div>
-            <button type="button" class="jar-shake">Shake the jar</button>
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker"><span class="num">06</span> Toolkit</span>
+            <h2>Tools I work with</h2>
+            <p class="lead">Two skill sets: the tools I use to make sense of data, and the tools I use to take manual
+              work off people. Select any skill to see how I use it.</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="skills">
-      <div class="wrap">
-        <h2>Skills and education</h2>
-        <div class="skills">
+        <div class="toolkit-grid">
+          <div class="skill-cards">
+            <div class="skill-card reveal">
+              <div class="skill-card-head">
+                <h3>Data Analysis</h3>
+                <span>8 tools</span>
+              </div>
+              <p>Dashboards, statistics and analysis — from raw extracts to executive reporting.</p>
+              <div class="skill-chips" role="group" aria-label="Data analysis skills">
+                <button type="button" data-label="Power BI" data-desc="Dashboards, DAX measures and KPI reporting."
+                  aria-pressed="false">Power BI</button>
+                <button type="button" data-label="Excel" data-desc="Cleaning, pivot tables and analysis models."
+                  aria-pressed="false">Excel</button>
+                <button type="button" data-label="SQL" data-desc="Querying and validating data in MySQL."
+                  aria-pressed="false">SQL</button>
+                <button type="button" data-label="Python" data-desc="Data cleaning, analysis and scripting."
+                  aria-pressed="false">Python</button>
+                <button type="button" data-label="R" data-desc="Time series forecasting and statistical analysis in R."
+                  aria-pressed="false">R</button>
+                <button type="button" data-label="Research &amp; Modeling"
+                  data-desc="Epidemiological research, prevalence studies, and time series modeling."
+                  aria-pressed="false">Research &amp; Modeling</button>
+                <button type="button" data-label="SPSS" data-desc="Statistical testing for research data."
+                  aria-pressed="false">SPSS</button>
+                <button type="button" data-label="Sheets &amp; Docs"
+                  data-desc="Shared reports, templates and live data sheets." aria-pressed="false">Sheets &amp;
+                  Docs</button>
+              </div>
+              <div class="skill-detail">
+                <div class="skill-detail-box" aria-live="polite">
+                  <b>Select a skill</b> &mdash; click any chip above to see how I use that tool.
+                </div>
+                <div class="skill-bar"><i></i></div>
+              </div>
+            </div>
+
+            <div class="skill-card reveal">
+              <div class="skill-card-head">
+                <h3>Automation</h3>
+                <span>5 tools</span>
+              </div>
+              <p>Removing repetitive steps — connecting apps, moving data and generating documents.</p>
+              <div class="skill-chips" role="group" aria-label="Automation skills">
+                <button type="button" data-label="Make" data-desc="No-code scenarios that connect apps and move data."
+                  aria-pressed="false">Make</button>
+                <button type="button" data-label="Zapier" data-desc="Triggers and actions that remove manual steps."
+                  aria-pressed="false">Zapier</button>
+                <button type="button" data-label="APIs"
+                  data-desc="Connecting systems and pulling data through REST APIs." aria-pressed="false">APIs</button>
+                <button type="button" data-label="Data Scraping"
+                  data-desc="Collecting web data into clean, structured tables." aria-pressed="false">Data
+                  Scraping</button>
+                <button type="button" data-label="Apps Script"
+                  data-desc="Google Apps Script tools for invoices, inventory and reports."
+                  aria-pressed="false">Apps Script</button>
+              </div>
+              <div class="skill-detail">
+                <div class="skill-detail-box" aria-live="polite">
+                  <b>Select a skill</b> &mdash; click any chip above to see how I use that tool.
+                </div>
+                <div class="skill-bar"><i></i></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="credentials reveal">
+            <h3>Education &amp; credentials</h3>
+            <div class="cred">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 10 12 5 2 10l10 5 10-5z"></path>
+                <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"></path>
+              </svg>
+              <div>
+                <b>B.Tech in Statistics</b>
+                <span>Undergraduate degree</span>
+              </div>
+            </div>
+            <div class="cred">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="5"></circle>
+                <path d="m8.5 12.5-1 8 4.5-2.5 4.5 2.5-1-8"></path>
+              </svg>
+              <div>
+                <b>Certificate in Data Science</b>
+                <span>2026</span>
+              </div>
+            </div>
+            <div class="cred">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+                <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+                <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+              </svg>
+              <div>
+                <b>MySQL Bootcamp</b>
+                <span>2025</span>
+              </div>
+            </div>
+            <div class="cred">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M7 9h4"></path>
+                <path d="M7 13h10"></path>
+                <path d="M7 17h7"></path>
+              </svg>
+              <div>
+                <b>Statistical health research</b>
+                <span>Lead Statistical Analyst, ORANGHIS prevalence study</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="cap-grid reveal">
           <div>
             <h3>Analytics and BI</h3>
             <p>Power BI, DAX measures and calculated columns, dashboard design, KPI reporting, statistical analysis.</p>
@@ -1991,143 +2957,407 @@
             <h3>Automation</h3>
             <p>Google Apps Script, workflow automation, process analysis, implementation guides.</p>
           </div>
-          <div>
-            <h3>Education</h3>
-            <p>B.Tech in Statistics. Certificate in Data Science (2026). MySQL Bootcamp (2025).</p>
-          </div>
         </div>
       </div>
     </section>
 
+    <!-- ── CONTACT ── -->
     <section id="contact" class="contact">
       <div class="wrap">
-        <h2>Let's work together</h2>
-        <p class="lead">I am open to data analyst, Power BI, research analyst, and automation roles, as well as
-          freelance and Research projects Internship. Send me a message or view my resume below.</p>
-        <div class="btns" style="margin-top:1.6rem">
-          <a class="btn primary" href="mailto:arasanyindamola@gmail.com">Email me</a>
-          <a class="btn primary" href="assets/Arasanyin_Damola_Daniel CV.pdf" target="_blank" rel="noopener"
-            style="background:#2fa283; border-color:#2fa283; color:#fff;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-            View CV (PDF)
-          </a>
-          <a class="btn" href="https://www.linkedin.com/in/damola-arasanyin-aaa791355" target="_blank"
-            rel="noopener">LinkedIn</a>
+        <div class="contact-grid">
+          <div class="reveal">
+            <span class="kicker"><span class="num">07</span> Contact</span>
+            <h2>Let's work together</h2>
+            <p class="lead">I am open to data analyst, Power BI, research analyst, and automation roles, as well as
+              freelance engagements, research projects and internships. Send me a message or view my resume below.</p>
+            <div class="btns">
+              <a class="btn primary" href="mailto:arasanyindamola@gmail.com">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="m3 7 9 6 9-6"></path>
+                </svg>
+                Email me
+              </a>
+              <a class="btn accent" href="assets/Arasanyin_Damola_Daniel CV.pdf" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12"></path>
+                  <path d="m7 11 5 5 5-5"></path>
+                  <path d="M5 21h14"></path>
+                </svg>
+                View CV (PDF)
+              </a>
+              <a class="btn ghost-light" href="https://www.linkedin.com/in/damola-arasanyin-aaa791355" target="_blank"
+                rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <div class="contact-card reveal">
+            <h3>Direct contact</h3>
+            <a class="contact-row" href="mailto:arasanyindamola@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              <span><b>Email</b><br>arasanyindamola@gmail.com</span>
+            </a>
+            <a class="contact-row" href="https://www.linkedin.com/in/damola-arasanyin-aaa791355" target="_blank"
+              rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <path d="M8 11v5"></path>
+                <path d="M8 8v.01"></path>
+                <path d="M12 16v-3a2 2 0 0 1 4 0v3"></path>
+                <path d="M12 11v5"></path>
+              </svg>
+              <span><b>LinkedIn</b><br>damola-arasanyin-aaa791355</span>
+            </a>
+            <a class="contact-row" href="assets/Arasanyin_Damola_Daniel CV.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="m7 11 5 5 5-5"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+              <span><b>Resume</b><br>Arasanyin_Damola_Daniel CV.pdf</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">© <span id="yr">2026</span> Damola Arasanyin</div>
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">DA</span>
+          <div>
+            <b>Damola Arasanyin</b>
+            <span>Data Analyst · Power BI Developer · Automation Specialist</span>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#dashboards">Dashboards</a>
+          <a href="#work">Case Study</a>
+          <a href="#automation">Automation</a>
+          <a href="#experience">Experience</a>
+          <a href="#toolkit">Toolkit</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="yr">2026</span> Damola Arasanyin. All rights reserved.</span>
+        <a class="back-top" href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
   </footer>
 
   <script>
-    /* ─────────────────────────────────────────────────────
-  /* Hero Slideshow */
+    /* ── Mobile navigation ── */
     (() => {
-      const INTERVAL = 5000;
-      const stage = document.getElementById('heroStage'), track = document.getElementById('slidesTrack');
-      const dotsWrap = document.getElementById('slideDots'), prev = document.getElementById('slidePrev'), next = document.getElementById('slideNext');
-      if (!stage || !track || !dotsWrap) return;
-      const slides = [...track.querySelectorAll('.slide')];
-      const old = document.getElementById('slideProgress'); if (old) old.remove();
-      const titles = slides.map(sl => {
-        const l = sl.querySelector('.slide-label'), t = (l ? l.textContent : '').split('\u2014').map(x => x.trim());
-        return t;
+      const toggle = document.getElementById('navToggle'), nav = document.getElementById('mainNav');
+      if (!toggle || !nav) return;
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        nav.classList.toggle('open', !open);
       });
-      const bar = document.createElement('div'), meta = document.createElement('div'), count = document.createElement('span');
-      bar.className = 'slide-bar'; meta.className = 'slide-meta'; count.className = 'slide-count';
-      bar.append(meta, dotsWrap, count); stage.appendChild(bar);
-      stage.tabIndex = 0; stage.setAttribute('role', 'region'); stage.setAttribute('aria-roledescription', 'carousel');
-      if (slides.length < 2) { dotsWrap.style.display = prev && (prev.style.display = next.style.display = 'none'); }
-      dotsWrap.innerHTML = '';
+      nav.addEventListener('click', e => {
+        if (e.target.closest('a')) {
+          toggle.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('open');
+        }
+      });
+      addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          toggle.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('open');
+        }
+      });
+    })();
+
+    /* ── Scroll reveal ── */
+    (() => {
+      const els = document.querySelectorAll('.reveal');
+      if (!els.length) return;
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        els.forEach(el => el.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(el => io.observe(el));
+    })();
+
+    /* ── Scrollspy ── */
+    (() => {
+      const links = [...document.querySelectorAll('.main-nav a')];
+      const map = new Map();
+      links.forEach(l => {
+        const s = document.querySelector(l.getAttribute('href'));
+        if (s) map.set(s, l);
+      });
+      if (!map.size) return;
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            links.forEach(l => l.removeAttribute('aria-current'));
+            const l = map.get(en.target);
+            if (l) l.setAttribute('aria-current', 'true');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      map.forEach((_, s) => io.observe(s));
+    })();
+
+    /* ── Hero slideshow ── */
+    (() => {
+      const INTERVAL = 6000;
+      const track = document.getElementById('slidesTrack');
+      const dotsWrap = document.getElementById('slideDots');
+      const prev = document.getElementById('slidePrev'), next = document.getElementById('slideNext');
+      const countEl = document.getElementById('slideCount');
+      const stage = document.getElementById('heroStage');
+      if (!track || !dotsWrap || !stage) return;
+      const slides = [...track.querySelectorAll('.slide')];
+      slides.forEach(sl => { const l = sl.querySelector('.slide-label'); if (l) l.remove(); });
+      const labels = [
+        ['HR Attrition', 'Dashboard Overview'],
+        ['Ridex', 'Executive View'],
+        ['Global Electronics', 'Compensation & Electronics']
+      ];
+      const meta = stage.querySelector('.slide-meta');
       const dots = slides.map((_, i) => {
-        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show slide ' + (i + 1));
-        b.appendChild(document.createElement('i')); b.addEventListener('click', () => show(i)); dotsWrap.appendChild(b); return b;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Show slide ' + (i + 1));
+        b.appendChild(document.createElement('i'));
+        b.addEventListener('click', () => show(i));
+        dotsWrap.appendChild(b);
+        return b;
       });
       const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
       let cur = 0, el = 0, last = performance.now(), hold = false, vis = true;
       function show(i) {
-        cur = (i + slides.length) % slides.length; el = 0;
-        slides.forEach((sl, k) => { sl.classList.toggle('active', k === cur); sl.setAttribute('aria-hidden', k !== cur); });
-        dots.forEach((d, k) => { d.firstChild.style.width = k < cur ? '100%' : '0%'; d.setAttribute('aria-current', k === cur); });
-        const t = titles[cur], b = document.createElement('b'), sp = document.createElement('span');
-        b.textContent = t[0] || ''; sp.textContent = t[1] || ''; meta.replaceChildren(b, sp);
-        count.textContent = (cur + 1) + ' / ' + slides.length;
+        cur = (i + slides.length) % slides.length;
+        el = 0;
+        slides.forEach((sl, k) => {
+          sl.classList.toggle('active', k === cur);
+          sl.setAttribute('aria-hidden', k !== cur);
+        });
+        dots.forEach((d, k) => {
+          d.querySelector('i').style.width = k < cur ? '100%' : '0%';
+          d.setAttribute('aria-current', k === cur);
+        });
+        if (meta && labels[cur]) {
+          meta.innerHTML = '';
+          const b = document.createElement('b'), sp = document.createElement('span');
+          b.textContent = labels[cur][0];
+          sp.textContent = labels[cur][1];
+          meta.append(b, sp);
+        }
+        if (countEl) countEl.textContent = (cur + 1) + ' / ' + slides.length;
       }
       function tick(now) {
         requestAnimationFrame(tick);
-        const dt = Math.min(now - last, 100); last = now;
+        const dt = Math.min(now - last, 100);
+        last = now;
         if (reduce || hold || !vis || document.hidden || slides.length < 2) return;
-        el += dt; dots[cur].firstChild.style.width = Math.min(100, el / INTERVAL * 100) + '%';
+        el += dt;
+        dots[cur].querySelector('i').style.width = Math.min(100, el / INTERVAL * 100) + '%';
         if (el >= INTERVAL) show(cur + 1);
       }
-      if (prev) prev.addEventListener('click', e => { e.preventDefault(); show(cur - 1); });
-      if (next) next.addEventListener('click', e => { e.preventDefault(); show(cur + 1); });
-      stage.addEventListener('mouseenter', () => hold = true); stage.addEventListener('mouseleave', () => hold = false);
-      stage.addEventListener('focusin', () => hold = true); stage.addEventListener('focusout', () => hold = false);
-      stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+      if (prev) prev.addEventListener('click', () => show(cur - 1));
+      if (next) next.addEventListener('click', () => show(cur + 1));
+      stage.addEventListener('mouseenter', () => hold = true);
+      stage.addEventListener('mouseleave', () => hold = false);
+      stage.addEventListener('focusin', () => hold = true);
+      stage.addEventListener('focusout', () => hold = false);
+      stage.tabIndex = 0;
+      stage.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') show(cur - 1);
+        if (e.key === 'ArrowRight') show(cur + 1);
+      });
       let sx = null;
-      track.addEventListener('pointerdown', e => { sx = e.clientX; });
-      track.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) show(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
-      new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(stage);
-      show(0); requestAnimationFrame(tick);
+      track.addEventListener('pointerdown', e => sx = e.clientX);
+      track.addEventListener('pointerup', e => {
+        if (sx !== null && Math.abs(e.clientX - sx) > 40) show(cur + (e.clientX < sx ? 1 : -1));
+        sx = null;
+      });
+      new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(stage);
+      show(0);
+      requestAnimationFrame(tick);
     })();
 
-    /* Work section tabs */
-    const tabs = document.querySelectorAll('.tabs button');
-    const shot = document.getElementById('shot');
-    const cap = document.getElementById('cap');
-    if (tabs && shot && cap) {
+    /* ── Funnel: raw data in, dashboards out (toned down) ── */
+    (() => {
+      const cv = document.getElementById('funnelCv');
+      if (!cv) return;
+      const cx = cv.getContext('2d'), btns = [...cv.parentElement.querySelectorAll('.outlets button')];
+      const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const TK = ['null', '23%', '1,470', '#N/A', '$4.2k', 'NaN', '0.84', 'Q3', '12/03', 'abc', '—', '7.9', 'dup', '1e3'];
+      const BAD = ['#8fa3ba', '#b08968', '#c25a3c'];
+      let W, H, NY, mx, dpr, P = [], pipes = [], shape, raf = 0, vis = false, hot = -1, col = {}, ptr = { x: -999, y: -999 };
+      const rnd = (a, b) => a + Math.random() * (b - a), tx = i => W * (i + .5) / 3;
+      const hw = y => { const nk = Math.max(12, W * .03), tp = W * .46; return y >= NY ? nk : nk + (tp - nk) * Math.pow(1 - y / NY, 1.7); };
+      const bz = (u, a, b, c, d) => { const v = 1 - u; return v * v * v * a + 3 * v * v * u * b + 3 * v * u * u * c + u * u * u * d; };
+      function spawn(p, fill) {
+        p.ph = 0; p.x = mx + rnd(-1, 1) * W * .42; p.y = fill ? rnd(0, NY) : rnd(-30, -6);
+        p.vx = rnd(-.4, .4); p.vy = rnd(.3, .8);
+        p.tk = TK[Math.random() * TK.length | 0]; p.c = BAD[Math.random() * 3 | 0]; p.r = rnd(-.35, .35); p.sp = rnd(.007, .014);
+        return p;
+      }
+      function build() {
+        const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
+        col = { line: g('--line') || '#e2e8f0', soft: g('--navy-soft') || '#eef2f7', accent: g('--accent') || '#e07a5f', muted: g('--muted') || '#5f7186' };
+        dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr; NY = H * .56; mx = W / 2;
+        const A = [], B = [];
+        for (let y = 0; y <= NY; y += 4) { A.push([mx - hw(y), y]); B.push([mx + hw(y), y]); }
+        shape = new Path2D();
+        A.forEach((q, i) => i ? shape.lineTo(q[0], q[1]) : shape.moveTo(q[0], q[1]));
+        B.reverse().forEach(q => shape.lineTo(q[0], q[1]));
+        shape.closePath();
+        const my = NY + (H - NY) / 2;
+        pipes = [0, 1, 2].map(i => {
+          const p = new Path2D();
+          p.moveTo(mx, NY);
+          p.bezierCurveTo(mx, my, tx(i), my, tx(i), H);
+          return p;
+        });
+        P = Array.from({ length: W < 520 ? 24 : 46 }, () => spawn({}, true));
+        if (reduce) { for (let i = 0; i < 400; i++) step(); draw(); }
+      }
+      function step() {
+        const my = NY + (H - NY) / 2;
+        for (const p of P) {
+          if (p.ph === 0) {
+            p.vx += rnd(-.08, .08) + (mx - p.x) * .0006 * (1 + 6 * Math.pow(p.y / NY, 2));
+            p.vy = Math.min(p.vy + .008, 1.5);
+            const dx = p.x - ptr.x, dy = p.y - ptr.y, d = Math.hypot(dx, dy);
+            if (d < 80) { const f = (1 - d / 80) * 1; p.vx += dx / (d || 1) * f; p.vy += dy / (d || 1) * f; }
+            p.vx *= .965; p.x += p.vx; p.y += p.vy; p.r += p.vx * .008;
+            const m = hw(p.y) - 8;
+            if (p.x < mx - m) { p.x = mx - m; p.vx = Math.abs(p.vx) * .5; }
+            else if (p.x > mx + m) { p.x = mx + m; p.vx = -Math.abs(p.vx) * .5; }
+            if (p.y >= NY) { p.ph = 1; p.u = 0; p.o = hot >= 0 && Math.random() < .75 ? hot : Math.random() * 3 | 0; }
+          } else {
+            p.u += p.sp;
+            if (p.u >= 1) { spawn(p); continue; }
+            p.x = bz(p.u, mx, mx, tx(p.o), tx(p.o)); p.y = bz(p.u, NY, my, my, H);
+          }
+        }
+      }
+      function draw() {
+        cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cx.clearRect(0, 0, W, H);
+        cx.lineCap = 'round';
+        pipes.forEach((p, i) => {
+          cx.strokeStyle = col.line; cx.lineWidth = 10; cx.stroke(p);
+          cx.strokeStyle = i === hot ? col.accent : col.soft;
+          cx.lineWidth = i === hot ? 5 : 3.5; cx.stroke(p);
+        });
+        cx.globalAlpha = .7; cx.fillStyle = col.soft; cx.fill(shape); cx.globalAlpha = 1;
+        cx.strokeStyle = col.line; cx.lineWidth = 1.5; cx.stroke(shape);
+        /* labels */
+        cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        cx.font = '600 10px "Inter",system-ui,sans-serif';
+        cx.fillStyle = col.muted;
+        cx.fillText('R A W   R E C O R D S', mx, 16);
+        cx.fillText('C L E A N   ·   V A L I D A T E   ·   M O D E L', mx, NY + 14);
+        cx.fillText('L I V E   D A S H B O A R D S', mx, H - 12);
+        for (const p of P) {
+          if (p.ph === 0) {
+            cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r);
+            cx.globalAlpha = .82; cx.fillStyle = p.c;
+            cx.font = '600 10px "Inter",system-ui,sans-serif';
+            cx.fillText(p.tk, 0, 0);
+            cx.restore(); cx.globalAlpha = 1;
+          } else {
+            cx.fillStyle = col.accent;
+            cx.beginPath(); cx.arc(p.x, p.y, 2.8, 0, 6.283); cx.fill();
+          }
+        }
+      }
+      function frame() { raf = 0; if (!vis) return; step(); draw(); raf = requestAnimationFrame(frame); }
+      function kick() { if (!raf && vis && !reduce) raf = requestAnimationFrame(frame); }
+      new IntersectionObserver(([e]) => { vis = e.isIntersecting; kick(); }, { rootMargin: '100px' }).observe(cv);
+      new ResizeObserver(() => { if (Math.abs(cv.clientWidth - W) > 4 || !W) build(); }).observe(cv);
+      matchMedia('(prefers-color-scheme:dark)').addEventListener('change', build);
+      cv.addEventListener('pointermove', e => {
+        const r = cv.getBoundingClientRect();
+        ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top;
+      });
+      cv.addEventListener('pointerleave', () => ptr.x = -999);
+      btns.forEach((b, i) => {
+        const on = () => { hot = i; reduce && draw(); }, off = () => { hot = -1; reduce && draw(); };
+        b.addEventListener('mouseenter', on); b.addEventListener('focus', on);
+        b.addEventListener('mouseleave', off); b.addEventListener('blur', off);
+        b.addEventListener('click', () => {
+          const tabs = document.querySelectorAll('.live-dash-tab');
+          if (tabs[i]) tabs[i].click();
+          document.getElementById('live-dashboard').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+    })();
+
+    /* ── Report page tabs ── */
+    (() => {
+      const tabs = document.querySelectorAll('.tabs button');
+      const shot = document.getElementById('shot');
+      const cap = document.getElementById('cap');
+      if (!tabs.length || !shot || !cap) return;
       tabs.forEach(b => b.addEventListener('click', () => {
         tabs.forEach(t => t.setAttribute('aria-selected', t === b ? 'true' : 'false'));
+        shot.dataset.phDone = '';
         shot.src = 'assets/' + b.dataset.img + '.png';
-        shot.alt = b.textContent + ' page of the HR attrition dashboard';
+        shot.dataset.phLabel = b.textContent.trim();
+        shot.alt = b.textContent.trim() + ' page of the HR attrition dashboard';
         cap.textContent = b.dataset.cap;
       }));
-    }
-    document.getElementById('yr').textContent = new Date().getFullYear();
-    // Live Dashboard Switcher
-    const dashTabs = document.querySelectorAll('.live-dash-tab');
-    const liveIframe = document.getElementById('liveDashboardIframe');
-    const liveTitle = document.getElementById('liveDashTitle');
-    const liveDesc = document.getElementById('liveDashDesc');
+    })();
 
-    dashTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const src = tab.dataset.src;
-        if (!src) {
-          alert('Add your Power BI "Publish to web" link for ' + tab.textContent.trim() + ' in the button data-src!');
-          return;
-        }
-        dashTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        if (liveIframe) liveIframe.src = src;
-        if (liveTitle && tab.dataset.title) liveTitle.textContent = tab.dataset.title;
-        if (liveDesc && tab.dataset.desc) liveDesc.textContent = tab.dataset.desc;
+    /* ── Live dashboard switcher ── */
+    (() => {
+      const dashTabs = document.querySelectorAll('.live-dash-tab');
+      const iframe = document.getElementById('liveDashboardIframe');
+      const title = document.getElementById('liveDashTitle');
+      const desc = document.getElementById('liveDashDesc');
+      dashTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const src = tab.dataset.src;
+          if (!src) {
+            alert('Add your Power BI "Publish to web" link for ' + tab.textContent.trim() + ' in the button data-src!');
+            return;
+          }
+          dashTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          if (iframe) iframe.src = src;
+          if (title && tab.dataset.title) title.innerHTML = tab.dataset.title;
+          if (desc && tab.dataset.desc) desc.textContent = tab.dataset.desc;
+        });
       });
-    });
+    })();
 
-    // Live Dashboard Reactive Like Button
-    const likeBtn = document.getElementById('likeBtn');
-    const likeCount = document.getElementById('likeCount');
-    const likeText = document.getElementById('likeText');
-
-    let currentLikes = parseInt(localStorage.getItem('pbi_dashboard_likes') || '24', 10);
-    let userHasLiked = localStorage.getItem('pbi_user_liked') === 'true';
-
-    if (likeBtn && likeCount && likeText) {
+    /* ── Like button (reactive, persisted) ── */
+    (() => {
+      const likeBtn = document.getElementById('likeBtn');
+      const likeCount = document.getElementById('likeCount');
+      const likeText = document.getElementById('likeText');
+      if (!likeBtn || !likeCount || !likeText) return;
+      let currentLikes = parseInt(localStorage.getItem('pbi_dashboard_likes') || '24', 10);
+      let userHasLiked = localStorage.getItem('pbi_user_liked') === 'true';
       likeCount.textContent = currentLikes;
       if (userHasLiked) {
         likeBtn.classList.add('liked');
         likeText.textContent = 'Liked';
       }
-
       likeBtn.addEventListener('click', () => {
         if (!userHasLiked) {
           currentLikes += 1;
@@ -2144,365 +3374,36 @@
         localStorage.setItem('pbi_dashboard_likes', currentLikes);
         localStorage.setItem('pbi_user_liked', userHasLiked);
       });
-    }
-  </script>
+    })();
 
-  <script>
-    /* ── Intro: messy letters sort into the name ── */
-    window.introDone = new Promise(res => {
-      const el = document.getElementById('intro');
-      if (!el || matchMedia('(prefers-reduced-motion:reduce)').matches) { el && el.remove(); return res(); }
-      const cv = el.querySelector('canvas'), cx = cv.getContext('2d'), cap = document.getElementById('introCap');
-      const NAME = 'Damola Arasanyin', NZ = '0123456789#%@$&?!<>{}[]=/~ABCDEFGHJKLMNPQRSTUVWXYZabcdefghkmnrstuvwxyz';
-      const F = '"Bricolage Grotesque",system-ui,sans-serif';
-      let W, H, dpr, L = [], t0 = 0, over = false, ptr = { x: -999, y: -999 };
-      const rnd = (a, b) => a + Math.random() * (b - a), gl = () => NZ[Math.random() * NZ.length | 0];
-      function layout() {
-        dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-        cv.width = W * dpr; cv.height = H * dpr;
-        const lines = W < 640 ? NAME.split(' ') : [NAME];
-        cx.font = '800 100px ' + F;
-        const fs = Math.min(120, 100 * W * .84 / Math.max(...lines.map(s => cx.measureText(s).width)));
-        cx.font = '800 ' + fs + 'px ' + F;
-        L = [];
-        lines.forEach((s, li) => {
-          const w = cx.measureText(s).width, y = H / 2 + (li - (lines.length - 1) / 2) * fs * 1.12;
-          for (let i = 0; i < s.length; i++) L.push({
-            ch: s[i], g: gl(), real: 1, fs, dl: 0,
-            tx: (W - w) / 2 + cx.measureText(s.slice(0, i)).width + cx.measureText(s[i]).width / 2, ty: y,
-            x: rnd(0, W), y: rnd(0, H), vx: rnd(-2, 2), vy: rnd(-2, 2), r: rnd(-3, 3), vr: rnd(-.04, .04)
+    /* ── Skill explorer ── */
+    (() => {
+      document.querySelectorAll('.skill-card').forEach(card => {
+        const chips = card.querySelectorAll('.skill-chips button');
+        const box = card.querySelector('.skill-detail-box');
+        const bar = card.querySelector('.skill-bar i');
+        chips.forEach((chip, i) => {
+          chip.addEventListener('click', () => {
+            chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+            box.innerHTML = '';
+            const b = document.createElement('b');
+            b.textContent = chip.dataset.label + ': ';
+            box.append(b, chip.dataset.desc || '');
+            bar.style.width = ((i + 1) / chips.length * 100) + '%';
           });
         });
-        L.forEach((p, i) => p.dl = .6 * i / L.length);
-        for (let i = 0; i < (W < 640 ? 45 : 90); i++) L.push({
-          ch: gl(), g: gl(), real: 0, fs: rnd(12, 34), a: rnd(.25, .7),
-          x: rnd(0, W), y: rnd(0, H), vx: rnd(-2, 2), vy: rnd(-2, 2), r: rnd(-3, 3), vr: rnd(-.05, .05)
-        });
-      }
-      function finish() {
-        if (over) return; over = true; el.classList.add('done');
-        document.body.classList.remove('intro-on'); setTimeout(() => el.remove(), 900); res();
-      }
-      function frame(now) {
-        if (over) return;
-        const t = (now - t0) / 1000, k = Math.min(1, Math.max(0, (t - 1.4) / 1.6));
-        cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
-        cx.textAlign = 'center'; cx.textBaseline = 'middle';
-        for (const p of L) {
-          if (p.real && t > 1.4 + p.dl) {
-            p.vx += (p.tx - p.x) * .018; p.vy += (p.ty - p.y) * .018; p.vx *= .84; p.vy *= .84; p.r *= .9;
-          } else {
-            p.vx = (p.vx + rnd(-.3, .3)) * .97; p.vy = (p.vy + rnd(-.3, .3)) * .97; p.r += p.vr;
-            if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
-          }
-          const dx = p.x - ptr.x, dy = p.y - ptr.y, d = Math.hypot(dx, dy);
-          if (d < 110) { const f = (1 - d / 110) * 4; p.vx += dx / (d || 1) * f; p.vy += dy / (d || 1) * f; }
-          p.x = Math.min(W, Math.max(0, p.x + p.vx)); p.y = Math.min(H, Math.max(0, p.y + p.vy));
-          const a = p.real ? 1 : p.a * (1 - k); if (a < .02) continue;
-          const ok = p.real && Math.hypot(p.tx - p.x, p.ty - p.y) < 6;
-          if (!ok && Math.random() < .08) p.g = gl();
-          cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.globalAlpha = a;
-          cx.font = '800 ' + p.fs + 'px ' + F;
-          cx.fillStyle = p.real ? (ok ? '#eaf6f1' : '#6fd1b3') : '#2fa283';
-          cx.fillText(ok ? p.ch : p.g, 0, 0); cx.restore();
-        }
-        if (t > 3 && !cap.style.opacity) cap.style.opacity = 1;
-        if (t > 4.8) return finish();
-        requestAnimationFrame(frame);
-      }
-      const start = () => {
-        if (t0) return; document.body.classList.add('intro-on'); layout(); t0 = performance.now(); requestAnimationFrame(frame);
-      };
-      el.addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; });
-      el.addEventListener('pointerleave', () => { ptr.x = -999; });
-      document.getElementById('introSkip').addEventListener('click', finish);
-      addEventListener('keydown', e => { if (e.key === 'Escape') finish(); });
-      addEventListener('resize', () => { if (t0 && innerWidth !== W) layout(); });
-      setTimeout(finish, 9000);
-      Promise.race([document.fonts ? document.fonts.load('800 100px "Bricolage Grotesque"') : 0, new Promise(r => setTimeout(r, 1200))]).then(start, start);
+      });
+    })();
+
+    /* ── Footer year ── */
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    /* ── Image fallback sweep (covers images that failed before handlers) ── */
+    addEventListener('load', () => {
+      document.querySelectorAll('img').forEach(img => {
+        if (!img.complete || img.naturalWidth === 0) assetFallback(img);
+      });
     });
-  </script>
-
-  <script>
-    /* ── Funnel: random data in, dashboards out ── */
-    (() => {
-      const cv = document.getElementById('funnelCv'); if (!cv) return;
-      const cx = cv.getContext('2d'), btns = [...cv.parentElement.querySelectorAll('.outlets button')];
-      const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-      const TK = ['null', '23%', '1,470', '#N/A', '$4.2k', 'NaN', '0.84', 'Q3', '12/03', 'abc', '—', '7.9', '∅', '1e3', 'dup', '?'];
-      const BAD = ['#e4572e', '#c9a227', '#7f9189'];
-      let W, H, NY, mx, dpr, P = [], pipes = [], shape, raf = 0, vis = false, hot = -1, col = {}, ptr = { x: -999, y: -999 };
-      const rnd = (a, b) => a + Math.random() * (b - a), tx = i => W * (i + .5) / 3;
-      const hw = y => { const nk = Math.max(12, W * .03), tp = W * .46; return y >= NY ? nk : nk + (tp - nk) * Math.pow(1 - y / NY, 1.7); };
-      const bz = (u, a, b, c, d) => { const v = 1 - u; return v * v * v * a + 3 * v * v * u * b + 3 * v * u * u * c + u * u * u * d; };
-      function spawn(p, fill) {
-        p.ph = 0; p.x = mx + rnd(-1, 1) * W * .42; p.y = fill ? rnd(0, NY) : rnd(-30, -6); p.vx = rnd(-.6, .6); p.vy = rnd(.4, 1.2);
-        p.tk = TK[Math.random() * TK.length | 0]; p.c = BAD[Math.random() * 3 | 0]; p.r = rnd(-.5, .5); p.sp = rnd(.012, .026); return p;
-      }
-      function build() {
-        const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
-        col = { line: g('--line'), mint: g('--mint'), green: g('--green') };
-        dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
-        cv.width = W * dpr; cv.height = H * dpr; NY = H * .58; mx = W / 2;
-        const A = [], B = []; for (let y = 0; y <= NY; y += 4) { A.push([mx - hw(y), y]); B.push([mx + hw(y), y]); }
-        shape = new Path2D(); A.forEach((q, i) => i ? shape.lineTo(q[0], q[1]) : shape.moveTo(q[0], q[1]));
-        B.reverse().forEach(q => shape.lineTo(q[0], q[1])); shape.closePath();
-        const my = NY + (H - NY) / 2;
-        pipes = [0, 1, 2].map(i => { const p = new Path2D(); p.moveTo(mx, NY); p.bezierCurveTo(mx, my, tx(i), my, tx(i), H); return p; });
-        P = Array.from({ length: W < 520 ? 34 : 70 }, () => spawn({}, true));
-        if (reduce) { for (let i = 0; i < 500; i++) step(); draw(); }
-      }
-      function step() {
-        const my = NY + (H - NY) / 2;
-        for (const p of P) {
-          if (p.ph === 0) {
-            p.vx += rnd(-.12, .12) + (mx - p.x) * .0008 * (1 + 7 * Math.pow(p.y / NY, 2)); p.vy = Math.min(p.vy + .012, 2.1);
-            const dx = p.x - ptr.x, dy = p.y - ptr.y, d = Math.hypot(dx, dy);
-            if (d < 80) { const f = (1 - d / 80) * 1.4; p.vx += dx / (d || 1) * f; p.vy += dy / (d || 1) * f; }
-            p.vx *= .96; p.x += p.vx; p.y += p.vy; p.r += p.vx * .01;
-            const m = hw(p.y) - 8;
-            if (p.x < mx - m) { p.x = mx - m; p.vx = Math.abs(p.vx) * .5; } else if (p.x > mx + m) { p.x = mx + m; p.vx = -Math.abs(p.vx) * .5; }
-            if (p.y >= NY) { p.ph = 1; p.u = 0; p.o = hot >= 0 && Math.random() < .75 ? hot : Math.random() * 3 | 0; }
-          } else {
-            p.u += p.sp; if (p.u >= 1) { spawn(p); continue; }
-            p.x = bz(p.u, mx, mx, tx(p.o), tx(p.o)); p.y = bz(p.u, NY, my, my, H);
-          }
-        }
-      }
-      function draw() {
-        cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); cx.lineCap = 'round';
-        pipes.forEach((p, i) => {
-          cx.strokeStyle = col.line; cx.lineWidth = 12; cx.stroke(p);
-          cx.strokeStyle = i === hot ? col.green : col.mint; cx.lineWidth = i === hot ? 6 : 4; cx.stroke(p);
-        });
-        cx.globalAlpha = .55; cx.fillStyle = col.mint; cx.fill(shape); cx.globalAlpha = 1;
-        cx.strokeStyle = col.green; cx.lineWidth = 2; cx.stroke(shape);
-        cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.font = '600 11px "Instrument Sans",system-ui,sans-serif';
-        for (const p of P) {
-          if (p.ph === 0) { cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillText(p.tk, 0, 0); cx.restore(); }
-          else { cx.fillStyle = col.green; cx.beginPath(); cx.arc(p.x, p.y, 3.4, 0, 6.283); cx.fill(); }
-        }
-      }
-      function frame() { raf = 0; if (!vis) return; step(); draw(); raf = requestAnimationFrame(frame); }
-      function kick() { if (!raf && vis && !reduce) raf = requestAnimationFrame(frame); }
-      new IntersectionObserver(([e]) => { vis = e.isIntersecting; kick(); }, { rootMargin: '100px' }).observe(cv);
-      new ResizeObserver(() => { if (Math.abs(cv.clientWidth - W) > 4 || !W) build(); }).observe(cv);
-      matchMedia('(prefers-color-scheme:dark)').addEventListener('change', build);
-      cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; });
-      cv.addEventListener('pointerleave', () => { ptr.x = -999; });
-      btns.forEach((b, i) => {
-        const on = () => { hot = i; reduce && draw(); }, off = () => { hot = -1; reduce && draw(); };
-        b.addEventListener('mouseenter', on); b.addEventListener('focus', on); b.addEventListener('mouseleave', off); b.addEventListener('blur', off);
-        b.addEventListener('click', () => {
-          const tabs = document.querySelectorAll('.live-dash-tab'); if (tabs[i]) tabs[i].click();
-          document.getElementById('live-dashboard').scrollIntoView({ behavior: 'smooth' });
-        });
-      });
-    })();
-  </script>
-
-  <script>
-    /* ── Hero text: random numbers resolve into the words ── */
-    (() => {
-      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-      const els = [...document.querySelectorAll('.hero-top h1,.hero-top > div > p')]; if (!els.length) return;
-      const all = [], rnd = (a, b) => a + Math.random() * (b - a), dg = () => (Math.random() * 10) | 0;
-      let started = false, raf = 0, W = innerWidth;
-      els.forEach((el, n) => {
-        const text = el.textContent.replace(/\s+/g, ' ').trim(), group = [];
-        el.textContent = '';
-        const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text; el.appendChild(sr);
-        text.split(' ').forEach((word, wi, arr) => {
-          const w = document.createElement('span'); w.className = 'sw'; w.setAttribute('aria-hidden', 'true');
-          for (const ch of word) {
-            const s = document.createElement('span'); s.className = 'sc'; s.textContent = ch; w.appendChild(s);
-            const o = { s, ch, n, g: group, idx: group.length, res: Infinity, until: 0, next: 0, w: 0 };
-            s._o = o; group.push(o); all.push(o);
-          }
-          el.appendChild(w); if (wi < arr.length - 1) el.appendChild(document.createTextNode(' '));
-        });
-      });
-      function measure() {
-        all.forEach(o => { o.s.style.width = ''; o.s.textContent = o.ch; });
-        all.forEach(o => { o.w = o.s.getBoundingClientRect().width; });
-        all.forEach(o => { o.s.style.width = o.w + 'px'; });
-      }
-      function scramble() { all.forEach(o => { o.s.textContent = dg(); o.s.classList.add('mx'); }); }
-      function play() {
-        const now = performance.now();
-        all.forEach(o => { o.res = now + (o.n ? 1100 + o.idx * 9 : 250 + o.idx * 30) + rnd(0, o.n ? 900 : 650); });
-        scramble(); kick();
-      }
-      function frame(now) {
-        raf = 0; let busy = false;
-        for (const o of all) {
-          if (now < o.res || now < o.until) {
-            busy = true;
-            if (now >= o.next) { o.s.textContent = dg(); o.s.classList.add('mx'); o.next = now + 50 + rnd(0, 50); }
-          } else if (o.s.classList.contains('mx')) { o.s.textContent = o.ch; o.s.classList.remove('mx'); }
-        }
-        if (busy) raf = requestAnimationFrame(frame);
-      }
-      function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-      els.forEach(el => {
-        el.addEventListener('pointerover', e => {
-          const o = e.target._o; if (!o || !started) return; const now = performance.now();
-          for (let d = -4; d <= 4; d++) { const q = o.g[o.idx + d]; if (q && now >= q.res) q.until = now + 300 + Math.abs(d) * 70 + rnd(0, 250); }
-          kick();
-        });
-      });
-      let rt; addEventListener('resize', () => { if (innerWidth === W) return; W = innerWidth; clearTimeout(rt); rt = setTimeout(() => { measure(); }, 150); });
-      (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-        measure(); scramble();
-        (window.introDone || Promise.resolve()).then(() => setTimeout(() => { started = true; play(); }, 250));
-      });
-    })();
-  </script>
-
-  <script>
-    /* ── Skill jars: balls with real physics ── */
-    (() => {
-      const jars = [...document.querySelectorAll('.jar')]; if (!jars.length) return;
-      const F = '"Bricolage Grotesque",system-ui,sans-serif', rnd = (a, b) => a + Math.random() * (b - a);
-      const lum = h => { const n = parseInt(h.slice(1), 16); return (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255; };
-      const mix = (h, t) => { const n = parseInt(h.slice(1), 16), f = v => Math.round(v + (255 - v) * t); return 'rgb(' + f(n >> 16) + ',' + f(n >> 8 & 255) + ',' + f(n & 255) + ')'; };
-      jars.forEach(init);
-      function init(root) {
-        const cv = root.querySelector('canvas'), cx = cv.getContext('2d'), cap = root.querySelector('.jar-cap');
-        const chips = [...root.querySelectorAll('.jar-chips button')], pal = root.dataset.pal.split(',');
-        const balls = chips.map((b, i) => ({
-          label: b.dataset.label, desc: b.dataset.desc, s: +b.dataset.s || 1, c: pal[i % pal.length],
-          x: 0, y: -999, vx: 0, vy: 0, r: 30, t: 0, on: false, lines: [], fs: 12
-        }));
-        chips.forEach((b, i) => b.style.setProperty('--c', balls[i].c));
-        let W = 0, H = 0, dpr = 1, JL, JR, JT, JB, col = {}, raf = 0, vis = false, dropped = false, idle = 0;
-        let hover = null, sel = null, drag = null;
-
-        function layout() {
-          const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
-          col = { ink: g('--ink'), line: g('--line'), white: g('--white'), mint: g('--mint'), green: g('--green') };
-          dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
-          cv.width = W * dpr; cv.height = H * dpr;
-          JL = W * .1; JR = W * .9; JT = H * .2; JB = H - 12;
-          const base = Math.min(54, (JR - JL) * .14);
-          cx.font = '700 100px ' + F;
-          balls.forEach(b => {
-            b.r = base * b.s; b.hi = mix(b.c, .38); b.tc = lum(b.c) > .62 ? '#10211c' : '#fff';
-            b.lines = b.label.length > 7 && b.label.includes(' ') ? b.label.split(' ') : [b.label];
-            const mw = Math.max(...b.lines.map(l => cx.measureText(l).width));
-            b.fs = Math.min(b.r * .5, b.r * 1.5 / mw * 100);
-          });
-        }
-        function settle() {
-          balls.forEach(b => { b.on = true; b.x = rnd(JL + b.r, JR - b.r); b.y = rnd(JT, JB - b.r); b.vx = b.vy = 0; });
-          for (let i = 0; i < 500; i++) step(Infinity);
-        }
-        function drop() {
-          dropped = true; const now = performance.now();
-          balls.forEach((b, i) => {
-            b.on = false; b.t = now + 250 + i * 150; b.x = rnd(JL + b.r, JR - b.r); b.y = -b.r * 2;
-            b.vx = rnd(-1.5, 1.5); b.vy = rnd(1, 3);
-          });
-          kick();
-        }
-        function step(now) {
-          const S = 3; let mv = 0;
-          for (let s = 0; s < S; s++) {
-            for (const b of balls) {
-              if (!b.on) { if (now >= b.t) b.on = true; else continue; }
-              if (drag && drag.b === b) {
-                let dx = (drag.px - b.x) * .3, dy = (drag.py - b.y) * .3; const m = Math.hypot(dx, dy);
-                if (m > 34) { dx *= 34 / m; dy *= 34 / m; } b.vx = dx; b.vy = dy;
-              } else b.vy += .5 / S;
-              b.x += b.vx / S; b.y += b.vy / S;
-              if (b.x < JL + b.r) { b.x = JL + b.r; b.vx = Math.abs(b.vx) * .5; }
-              if (b.x > JR - b.r) { b.x = JR - b.r; b.vx = -Math.abs(b.vx) * .5; }
-              if (b.y > JB - b.r) { b.y = JB - b.r; b.vy = -Math.abs(b.vy) * .42; if (Math.abs(b.vy) < .9) b.vy = 0; b.vx *= .985; }
-            }
-            for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
-              const a = balls[i], c = balls[j]; if (!a.on || !c.on) continue;
-              const dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy) || .01, min = a.r + c.r;
-              if (d >= min) continue;
-              const nx = dx / d, ny = dy / d, o = min - d, ma = a.r * a.r, mc = c.r * c.r, t = ma + mc;
-              a.x -= nx * o * mc / t; a.y -= ny * o * mc / t; c.x += nx * o * ma / t; c.y += ny * o * ma / t;
-              const rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
-              if (rv < 0) { const j2 = -1.45 * rv / (1 / ma + 1 / mc); a.vx -= j2 * nx / ma; a.vy -= j2 * ny / ma; c.vx += j2 * nx / mc; c.vy += j2 * ny / mc; }
-            }
-          }
-          for (const b of balls) if (b.on) { b.vx *= .999; mv = Math.max(mv, Math.hypot(b.vx, b.vy)); }
-          return mv;
-        }
-        function rim() {
-          cx.beginPath(); cx.moveTo(JL, JT); cx.lineTo(JL, JB - 18); cx.arcTo(JL, JB, JL + 18, JB, 18);
-          cx.lineTo(JR - 18, JB); cx.arcTo(JR, JB, JR, JB - 18, 18); cx.lineTo(JR, JT);
-        }
-        function draw() {
-          cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
-          cx.fillStyle = col.ink; cx.globalAlpha = .1; cx.beginPath(); cx.ellipse(W / 2, JB + 5, (JR - JL) / 2, 5, 0, 0, 6.283); cx.fill(); cx.globalAlpha = 1;
-          rim(); cx.fillStyle = col.mint; cx.globalAlpha = .5; cx.fill(); cx.globalAlpha = 1;
-          cx.textAlign = 'center'; cx.textBaseline = 'middle';
-          for (const b of balls) {
-            if (!b.on) continue;
-            const r = b.r * (b === hover || b === sel ? 1.06 : 1);
-            const g = cx.createRadialGradient(b.x - r * .35, b.y - r * .4, r * .1, b.x, b.y, r);
-            g.addColorStop(0, b.hi); g.addColorStop(1, b.c);
-            cx.beginPath(); cx.arc(b.x, b.y, r, 0, 6.283); cx.fillStyle = g; cx.fill();
-            if (b === sel) { cx.lineWidth = 2.5; cx.strokeStyle = col.ink; cx.stroke(); }
-            cx.fillStyle = b.tc; cx.font = '700 ' + b.fs + 'px ' + F;
-            b.lines.forEach((l, i) => cx.fillText(l, b.x, b.y + (i - (b.lines.length - 1) / 2) * b.fs * 1.08));
-          }
-          rim(); cx.lineWidth = 3; cx.strokeStyle = col.ink; cx.globalAlpha = .3; cx.stroke(); cx.globalAlpha = 1;
-          cx.fillStyle = col.white; cx.globalAlpha = .3; cx.fillRect(JL - 8, JT - 9, JR - JL + 16, 9);
-          cx.globalAlpha = .28; cx.beginPath(); cx.roundRect ? cx.roundRect(JL + 12, JT + 18, 9, (JB - JT) * .55, 5) : cx.rect(JL + 12, JT + 18, 9, (JB - JT) * .55); cx.fill();
-          cx.globalAlpha = .15; cx.fillRect(JR - 20, JT + 30, 5, (JB - JT) * .3); cx.globalAlpha = 1;
-        }
-        function frame(now) {
-          raf = 0; if (!vis) return;
-          const mv = step(now); draw();
-          idle = (mv < .3 && !drag && balls.every(b => b.on)) ? idle + 1 : 0;
-          if (idle < 45) raf = requestAnimationFrame(frame);
-        }
-        function kick() { idle = Math.min(idle, 40); if (!raf && vis) raf = requestAnimationFrame(frame); }
-        function select(b) {
-          sel = b; chips.forEach((c, i) => c.setAttribute('aria-pressed', balls[i] === b));
-          cap.replaceChildren(); const e = document.createElement('b'); e.textContent = b.label + ': '; cap.append(e, b.desc);
-        }
-        function jump(b) { if (!b.on) return; b.vy = -rnd(9, 13); b.vx = rnd(-3, 3); kick(); }
-        const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-        const hit = p => { for (let i = balls.length - 1; i >= 0; i--) { const b = balls[i]; if (b.on && Math.hypot(p.x - b.x, p.y - b.y) <= b.r * 1.05) return b; } return null; };
-        cv.addEventListener('pointerdown', e => {
-          const p = pos(e), b = hit(p); if (!b) return;
-          drag = { b, sx: p.x, sy: p.y, px: p.x, py: p.y, t: performance.now(), moved: false };
-          cv.setPointerCapture(e.pointerId); select(b); kick();
-        });
-        cv.addEventListener('pointermove', e => {
-          const p = pos(e);
-          if (drag) { drag.px = p.x; drag.py = p.y; if (Math.hypot(p.x - drag.sx, p.y - drag.sy) > 6) drag.moved = true; }
-          else { hover = hit(p); cv.style.cursor = hover ? 'grab' : 'default'; }
-          kick();
-        });
-        const up = () => { if (drag) { if (!drag.moved && performance.now() - drag.t < 400) jump(drag.b); drag = null; kick(); } };
-        cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-        cv.addEventListener('pointerleave', () => { hover = null; kick(); });
-        chips.forEach((c, i) => {
-          const go = () => { select(balls[i]); jump(balls[i]); };
-          c.addEventListener('click', go);
-        });
-        root.querySelector('.jar-shake').addEventListener('click', () => {
-          balls.forEach(b => { if (b.on) { b.vx += rnd(-9, 9); b.vy -= rnd(10, 18); } }); kick();
-        });
-        new IntersectionObserver(([e]) => {
-          vis = e.isIntersecting;
-          if (vis && !dropped) { if (matchMedia('(prefers-reduced-motion:reduce)').matches) { dropped = true; settle(); } else drop(); }
-          kick();
-        }, { threshold: .3 }).observe(cv);
-        new ResizeObserver(() => {
-          if (Math.abs(cv.clientWidth - W) < 4 && W) return;
-          layout(); if (dropped) settle(); draw(); kick();
-        }).observe(cv);
-        matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { layout(); draw(); });
-      }
-    })();
   </script>
 </body>
 
